@@ -1,5 +1,16 @@
 [
   {
+    "slug": "fall-2026",
+    "name": "Fall 2026",
+    "file": "archive/fall-2026.json",
+    "archived_at": "2026-12-07T18:23:13.658533+00:00",
+    "generated_at": "2026-11-30T18:18:03.477482+00:00",
+    "items": 262,
+    "courses": 5,
+    "start_date": "2026-08-24",
+    "content_archive": "pending"
+  },
+  {
     "slug": "summer-2026",
     "name": "Summer 2026",
     "file": "archive/summer-2026.json",
