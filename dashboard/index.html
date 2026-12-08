@@ -52,6 +52,8 @@
             font-size:9px; line-height:1; color:var(--muted); }
   .ro-dot.ro-done { border-color:var(--accent); color:var(--accent); font-weight:700; }
   .note-link { font-size: 11px; color: var(--link); text-decoration: none; margin-right: 6px; }
+    .note-link-muted { opacity: .62; font-weight: 400; }
+    .note-link-muted:hover { opacity: 1; }
   .note-link:hover { text-decoration: underline; }
   .sync-dot {
     display: inline-block; width: 9px; height: 9px; border-radius: 50%;
@@ -1578,8 +1580,8 @@ function syllabusLink(course) {
 const ARCHIVE_URL_RE =
   /^https:\/\/(drive\.google\.com\/file\/d\/[\w-]+\/view|docs\.google\.com\/(?:document|presentation|spreadsheets)\/d\/[\w-]+\/edit)$/;
 
-function archiveLink(it) {
-  const url = it.archive_url;
+function validArchiveUrl(it) {
+  const url = it && it.archive_url;
   if (!url || typeof url !== 'string') return '';
   // Only the two shapes the builder emits. A malformed or unexpected value
   // renders nothing rather than becoming a link of unknown destination.
@@ -1590,8 +1592,36 @@ function archiveLink(it) {
   // Belt and braces: only archived board files carry the field, and data.json
   // never does — but scope it anyway so the CURRENT semester can never grow a
   // Drive link from a stray field.
-  if (!isReadOnlySemester()) return '';
-  return `<a class="note-link" href="${escapeAttr(url)}" target="_blank" rel="noopener" title="Open the archived copy in Google Drive — works after Canvas access ends (sign in as Jennifer)">📁 Drive copy</a>`;
+  if (isLiveBoard(STATE.data)) return '';
+  return url;
+}
+
+// Which link should the item TITLE open?
+//
+// While a board is live, Canvas is the better destination: it is the real
+// thing, it carries submission state and the instructor's latest edits, and
+// the Drive copy is only a safety net. The moment the board stops being live
+// that reverses. Canvas access ends ~May 2027 and every /courses/ link on
+// every past semester dies at once; the Drive copy is then the ONLY one that
+// works, and leaving it as a secondary control means the primary link —
+// the title, the thing anyone actually clicks — is the broken one.
+//
+// So the title follows the board: Canvas while live, Drive once not. The other
+// link is kept, demoted, so provenance is never lost in either direction.
+function titleHref(it) {
+  return validArchiveUrl(it) || it.link || '';
+}
+
+function archiveLink(it) {
+  const url = validArchiveUrl(it);
+  if (!url) return '';
+  // The title is already the Drive copy; offering "Drive copy" again beside it
+  // would be a second control to the same place. Show where it CAME from
+  // instead, marked as the link that stops working.
+  if (it.link) {
+    return `<a class="note-link note-link-muted" href="${escapeAttr(it.link)}" target="_blank" rel="noopener" title="The original Canvas page. Stops working when Naropa withdraws access after graduation.">↗ Canvas (original)</a>`;
+  }
+  return '';
 }
 
 function videoNoteLink(it) {
@@ -2076,8 +2106,8 @@ function renderItem(it) {
           : `<input type="checkbox" ${isDone ? 'checked' : ''} />`}
       <div class="item-body">
         <div class="item-title">
-          ${it.link
-            ? `<a class="item-title-link" href="${escapeAttr(it.link)}" target="_blank">${escapeHtml(it.title)}</a>`
+          ${titleHref(it)
+            ? `<a class="item-title-link" href="${escapeAttr(titleHref(it))}" target="_blank"${validArchiveUrl(it) ? ' title="Archived copy in Google Drive — outlives Canvas access"' : ''}>${escapeHtml(it.title)}</a>`
             : escapeHtml(it.title)}
           ${overviewBadge}
         </div>
