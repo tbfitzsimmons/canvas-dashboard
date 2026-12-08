@@ -934,7 +934,12 @@ def pick_active_term(cfg: dict) -> tuple[str, dict] | None:
        but empty term can never replace a working board.
     """
     now = datetime.now(timezone.utc)
-    grace = timedelta(days=int(cfg.get("rollover_grace_days", 14)))
+    # rollover_grace_days is retained only to warn that it no longer widens the
+    # window; silently ignoring a config key someone set is its own failure.
+    grace_days = int(cfg.get("rollover_grace_days", 0))
+    if grace_days:
+        print(f"  ⚠ rollover_grace_days={grace_days} is no longer honoured: an "
+              f"incoming term must have STARTED, or the current term must have ENDED.")
 
     # "What are we showing now?" comes from the last committed data.json, NOT
     # config.json. data.json is rewritten every run, so it always reflects
@@ -954,7 +959,21 @@ def pick_active_term(cfg: dict) -> tuple[str, dict] | None:
     current_meta = TERM_META.get(current_name) or {}
     current_start = parse_iso(current_meta.get("start_at"))
     current_end = parse_iso(current_meta.get("end_at"))
-    current_wrapping_up = (current_end is not None) and (now >= current_end - grace)
+    # Brooks's guardrail (1), restated at the rollover call site, is "only
+    # switch once the new term has STARTED". An earlier "early access" window
+    # weakened this to "or the current term is nearly finished", and on
+    # 2026-12-07 that archived Fall 2026 — five active courses, finals a week
+    # away — in favour of a Spring 2027 licensure companion whose first due date
+    # was 2027-01-18. The board Jennifer actually uses went read-only during the
+    # heaviest week of her term.
+    #
+    # The legitimate case the window was for is the GAP between semesters: the
+    # old term is over, the new one has not opened yet, and she wants to get a
+    # head start. That case needs the current term to have genuinely ENDED, not
+    # to be nearly over. Looking ahead at a term that has not started is what
+    # the semester picker is for; it must not cost her the current board.
+    current_ended = (current_end is not None) and (now >= current_end)
+    current_wrapping_up = current_ended
 
     candidates: list[tuple[datetime, str, dict]] = []
     for name, meta in TERM_META.items():
@@ -965,7 +984,7 @@ def pick_active_term(cfg: dict) -> tuple[str, dict] | None:
             continue
         if current_start and start <= current_start:
             continue                      # rule 1: never roll backward
-        if start <= now or current_wrapping_up:   # rule 2
+        if start <= now or current_ended:   # rule 2 — STARTED, or current term over
             candidates.append((start, name, meta))
 
     if not candidates:
@@ -2353,6 +2372,11 @@ def main() -> int:
                          'dashboard/archive/, never data.json.')
     ap.add_argument("--list-terms", action="store_true",
                     help="List every term Canvas knows about, then exit.")
+    ap.add_argument("--set-semester", metavar="TERM",
+                    help='Force the board onto a specific Canvas term and skip the '
+                         'rollover check for this run (e.g. --set-semester "Fall 2026 '
+                         'Semester"). The only way back from a rollover that fired '
+                         'early, because rule 1 forbids rolling backward.')
     ap.add_argument("--freeze", action="store_true",
                     help="Mark the board a completed archive: stop syncing and stop "
                          "alerting, keep serving. Use after Canvas access ends.")
@@ -2405,7 +2429,21 @@ def main() -> int:
     # config.json's semester block is only a seed for the first run (or when
     # auto_rollover is off), so we adopt data.json's block here. Skipping this
     # would rebuild the previous semester's board on the very next run.
-    if cfg.get("auto_rollover", True) and DATA_PATH.exists():
+    forced_term = getattr(args, "set_semester", None)
+    if forced_term:
+        meta = TERM_META.get(forced_term)
+        if not meta:
+            print(f'❌ --set-semester "{forced_term}" is not a term Canvas returned.')
+            print(f"   Terms seen this run: {', '.join(sorted(TERM_META)) or '(none)'}")
+            return 1
+        derived = derive_semester(forced_term, meta)
+        if not derived:
+            print(f'❌ could not derive a semester block for "{forced_term}".')
+            return 1
+        cfg = {**cfg, "semester": derived}
+        print(f'  ▸ --set-semester: forcing the board onto "{forced_term}" '
+              f"and skipping the rollover check for this run")
+    elif cfg.get("auto_rollover", True) and DATA_PATH.exists():
         try:
             prev_sem = (json.loads(DATA_PATH.read_text()).get("semester") or {})
             if prev_sem.get("canvas_term_name"):
@@ -2416,7 +2454,7 @@ def main() -> int:
     configured_term = cfg.get("semester", {}).get("canvas_term_name")
     print(f"  ▸ board currently showing: {configured_term}")
     rollover_info: dict | None = None
-    if cfg.get("auto_rollover", True):
+    if cfg.get("auto_rollover", True) and not forced_term:
         picked = pick_active_term(cfg)
         if picked and picked[0] != configured_term:
             cand_name, cand_semester = picked
