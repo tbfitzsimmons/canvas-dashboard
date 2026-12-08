@@ -1682,6 +1682,25 @@ function renderRosterChange(rc) {
   return `<div class="token-warn">📋 Course list changed (${rc.courses_before} → ${rc.courses_after}) — ${bits.join(' · ')}. If that wasn't intentional, check your Canvas enrollment.</div>`;
 }
 
+// Is this board still being synced? Three warnings — expired token, "stopped
+// updating N days ago", "data is more than 2 days old" — and the coverage
+// banner all describe a LIVE board that has gone wrong. On a board that is no
+// longer live they are false, and they are the first thing Jennifer sees.
+//
+// Freeze mode gated them on d.frozen but not on d.archived, so every archived
+// semester told her the sync was broken and her token had expired. Measured on
+// the published Spring 2025 board 2026-12-08: "Canvas token expired Nov 9,
+// 2026 — sync is broken", "This board stopped updating 101 days ago. The
+// Monday sync is failing", and "data is more than 2 days old". All three false;
+// an archived semester is SUPPOSED to stop updating. The one true line, the
+// read-only notice, was buried under them.
+//
+// A board stops being live for two different reasons that look identical here:
+// it is a past semester (archived), or Canvas access has ended (frozen).
+function isLiveBoard(d) {
+  return !!d && !d.frozen && d.archived !== true;
+}
+
 function renderFrozenBanner(d) {
   // After graduation Canvas access ends and this board stops updating ON PURPOSE.
   // Without this, the UI reports its own healthy end state as two failures: the
@@ -1721,9 +1740,9 @@ function render() {
 
   root.innerHTML = `
     ${renderFrozenBanner(d)}
-    ${d.frozen ? '' : renderTokenWarning(d.token_expires_live || d.token_expires)}
-    ${(!d.frozen && veryStale) ? `<div class="token-warn expired">⚠ <strong>This board stopped updating ${Math.floor(staleHrs/24)} days ago.</strong> The Monday sync is failing — most often an expired Canvas token. New assignments will NOT appear until it's fixed. <a href="https://github.com/${repoSlug()}/actions/workflows/sync.yml" target="_blank">Check the sync log ↗</a></div>` : ''}
-    ${renderCoverageBanner(d.coverage)}
+    ${isLiveBoard(d) ? renderTokenWarning(d.token_expires_live || d.token_expires) : ''}
+    ${(isLiveBoard(d) && veryStale) ? `<div class="token-warn expired">⚠ <strong>This board stopped updating ${Math.floor(staleHrs/24)} days ago.</strong> The Monday sync is failing — most often an expired Canvas token. New assignments will NOT appear until it's fixed. <a href="https://github.com/${repoSlug()}/actions/workflows/sync.yml" target="_blank">Check the sync log ↗</a></div>` : ''}
+    ${isLiveBoard(d) ? renderCoverageBanner(d.coverage) : ''}
     ${studyNotesLine()}
     ${renderRosterChange(d.roster_change)}
     <div class="masthead">
@@ -1733,7 +1752,7 @@ function render() {
       </h1>
       <div class="sub">
         Last refreshed: <strong>${generated}</strong>
-        ${(stale && !d.frozen) ? '&nbsp;<span class="stale-warn">⚠ data is more than 2 days old</span>' : ''}
+        ${(stale && isLiveBoard(d)) ? '&nbsp;<span class="stale-warn">⚠ data is more than 2 days old</span>' : ''}
         <button id="refresh-btn" class="refresh-btn" onclick="triggerRefresh()">↻ Refresh now</button>
       </div>
       ${SYNC_TOKEN
