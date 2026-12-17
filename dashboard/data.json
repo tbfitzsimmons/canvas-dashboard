@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T02:46:05.152562+00:00",
+  "generated_at": "2026-12-17T02:33:03.872277+00:00",
   "semester": {
     "name": "Fall 2026",
     "start_date": "2026-08-24",
@@ -7,7 +7,7 @@
     "canvas_term_name": "Fall 2026 Semester"
   },
   "token_expires": "2026-12-11",
-  "token_expires_live": "2027-01-05",
+  "token_expires_live": "2027-01-15",
   "courses": [
     {
       "id": "course1",
@@ -4554,7 +4554,7 @@
     "lecture": 1
   },
   "coverage": {
-    "verified_at": "2026-12-16T02:46:05.150910+00:00",
+    "verified_at": "2026-12-17T02:33:03.869902+00:00",
     "assignments": {
       "total": 43,
       "captured": 43
@@ -4581,7 +4581,8 @@
     }
   },
   "other_terms": [
-    "Spring 2027 Semester"
+    "Spring 2027 Semester",
+    "Winter 2026 Mini Semester"
   ],
   "term_meta": {
     "Fall 2026 Semester": {
@@ -4589,6 +4590,15 @@
       "start_at": "2026-08-24T06:00:00Z",
       "end_at": "2026-12-22T06:59:00Z",
       "courses": 5,
+      "enrollment_states": [
+        "active"
+      ]
+    },
+    "Winter 2026 Mini Semester": {
+      "id": "360",
+      "start_at": "2026-12-10T07:00:00Z",
+      "end_at": "2027-01-11T06:59:59Z",
+      "courses": 1,
       "enrollment_states": [
         "active"
       ]
