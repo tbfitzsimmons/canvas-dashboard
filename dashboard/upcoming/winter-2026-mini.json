@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T03:03:29.357668+00:00",
+  "generated_at": "2026-12-19T15:16:00.673868+00:00",
   "semester": {
     "name": "Winter 2026 Mini",
     "start_date": "2026-12-07",
@@ -100,6 +100,7 @@
     "exam": 0
   },
   "coverage": null,
+  "unpublished_courses": 0,
   "other_terms": [],
   "term_meta": {},
   "rollover": null,

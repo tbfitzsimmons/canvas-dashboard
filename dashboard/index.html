@@ -105,6 +105,9 @@
     gap: 6px;
     min-height: 110px;
   }
+  .course-card.unpublished { opacity: .72; border-style: dashed; }
+  .course-card.unpublished .name { font-style: italic; }
+  .pending-note { font-size: 10px; color: #6b7280; }
   .course-card .code {
     font-weight: 700;
     font-size: 13px;
@@ -1765,11 +1768,15 @@ function renderUpcomingBanner(d) {
     ? starts.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })
     : null;
   const n = (d.items || []).length;
+  const pending = (d.courses || []).filter(c => c.unpublished).length;
+  const pendingNote = pending
+    ? ` ${pending} more course${pending === 1 ? '' : 's'} on your enrolment ${pending === 1 ? 'has' : 'have'} not been published by ${pending === 1 ? 'its' : 'their'} instructor${pending === 1 ? '' : 's'} yet — Canvas will not show their content until then.`
+    : '';
   const body = n
     ? `${n} item${n === 1 ? '' : 's'} posted so far. More appear as professors publish them — this board rebuilds on every sync.`
     : `Nothing has been posted yet. This board rebuilds on every sync, so work will appear here as soon as professors publish it.`;
   return `<div class="upcoming-banner">🗓 <strong>Upcoming semester${nice ? ' — starts ' + nice : ''}.</strong>
-    Read-only preview for planning; it is not your current board. ${body}</div>`;
+    Read-only preview for planning; it is not your current board. ${body}${pendingNote}</div>`;
 }
 
 function renderFrozenBanner(d) {
@@ -1861,14 +1868,21 @@ function render() {
 function renderCourseStrip() {
   return `<div class="course-strip">${
     STATE.data.courses.map(c => `
-      <div class="course-card" style="border-top: 3px solid ${c.color_bar};">
+      <div class="course-card${c.unpublished ? ' unpublished' : ''}" style="border-top: 3px solid ${c.color_bar};">
         <div class="code" style="color: ${c.color_bar};">${escapeHtml(c.code)}</div>
         <div class="name">${escapeHtml(c.name)}</div>
-        <div class="instructor">${escapeHtml(c.instructor || '—')}</div>
-        <div class="links">
-          <a href="${escapeAttr(c.canvas_url)}" target="_blank">Canvas ↗</a>
-          ${c.zoom_url ? `<a href="${escapeAttr(c.zoom_url)}" target="_blank">Zoom ↗</a>` : ''}
-        </div>
+        ${c.unpublished
+          // Enrolled, but the instructor has not published the course. Canvas
+          // 403s its assignments, modules and syllabus to a student until then,
+          // so there is nothing to link to and nothing to list — saying so is
+          // the only honest thing the card can do.
+          ? `<div class="instructor">Not published by the instructor yet</div>
+             <div class="links"><span class="pending-note">content appears here once it is published</span></div>`
+          : `<div class="instructor">${escapeHtml(c.instructor || '—')}</div>
+             <div class="links">
+               <a href="${escapeAttr(c.canvas_url)}" target="_blank">Canvas ↗</a>
+               ${c.zoom_url ? `<a href="${escapeAttr(c.zoom_url)}" target="_blank">Zoom ↗</a>` : ''}
+             </div>`}
       </div>
     `).join('')
   }</div>`;
@@ -2070,7 +2084,13 @@ function renderWeekColumns(weekNum) {
               <div><span class="caret">▼</span><span class="col-title">${escapeHtml(course.name)}</span>
                    <span class="col-code-tag">${escapeHtml(course.code)}</span>${syllabusLink(course)}</div>
             </div>
-            <div class="col-quiet">Nothing assigned this week ✓</div>
+            <div class="col-quiet">${course.unpublished
+              // "Nothing assigned ✓" would be a claim about the coursework.
+              // For an unpublished course it is a claim about our visibility:
+              // Canvas 403s its content to a student, so we do not know what
+              // is assigned. The tick would read as "you are done".
+              ? 'Not published yet — nothing visible to Canvas'
+              : 'Nothing assigned this week ✓'}</div>
           </div>`;
       }
 

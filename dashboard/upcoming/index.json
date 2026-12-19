@@ -5,8 +5,9 @@
     "file": "upcoming/winter-2026-mini.json",
     "items": 4,
     "courses": 1,
+    "unpublished_courses": 0,
     "start_date": "2026-12-07",
-    "generated_at": "2026-12-19T03:03:29.357668+00:00",
+    "generated_at": "2026-12-19T15:16:00.673868+00:00",
     "upcoming": true
   },
   {
@@ -14,9 +15,10 @@
     "name": "Spring 2027",
     "file": "upcoming/spring-2027.json",
     "items": 53,
-    "courses": 1,
+    "courses": 4,
+    "unpublished_courses": 3,
     "start_date": "2027-01-11",
-    "generated_at": "2026-12-19T03:03:37.693655+00:00",
+    "generated_at": "2026-12-19T15:16:09.595416+00:00",
     "upcoming": true
   }
 ]

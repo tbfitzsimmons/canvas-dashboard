@@ -1929,6 +1929,52 @@ def _upcoming_index() -> list[dict]:
         return []
 
 
+
+def unpublished_courses_for_term(canvas: Canvas, term_name: str,
+                                 known_ids: set[str]) -> list[dict]:
+    """Courses she is ENROLLED in for this term that Canvas has not published.
+
+    The ordinary course query returns published courses only, so an unpublished
+    one is invisible even though her enrolment is active. On 2026-12-19 that
+    made a Spring 2027 preview show ONE course when she is in four: Research &
+    Program Evaluation, Capstone I & II and Internship II were all still
+    unpublished, and the board gave no hint they existed.
+
+    Their CONTENT is genuinely unreachable — assignments, modules and
+    syllabus_body all return 403 to a student until the instructor publishes —
+    so there is nothing to fetch. But "nothing to fetch" and "nothing there"
+    are different facts, and only one of them is true. Listing them as
+    placeholders tells her what her term actually holds and makes the waiting
+    visible instead of silent.
+    """
+    out: list[dict] = []
+    try:
+        raw = list(canvas.paginate("/courses", {
+            "include[]": ["term"], "state[]": ["unpublished"], "per_page": 100,
+        }))
+    except requests.HTTPError as e:
+        print(f"  ⚠ unpublished-course probe: {e}")
+        return out
+    for c in raw:
+        if ((c.get("term") or {}).get("name") or "") != term_name:
+            continue
+        cid = str(c.get("id"))
+        if cid in known_ids:
+            continue
+        code = (c.get("course_code") or "").split(".")[0] or c.get("name") or cid
+        out.append({
+            "id": f"unpub-{cid}", "canvas_id": cid,
+            "code": code, "name": clean_course_name(c.get("name") or ""),
+            "instructor": "", "color_bar": "#9aa4b2",
+            "color_tag_bg": "#eef1f5", "color_tag_fg": "#5b6672",
+            "canvas_url": "", "zoom_url": "",
+            # The UI greys these and says why; there is no link because the
+            # course page 403s for her too.
+            "unpublished": True,
+        })
+    return out
+
+
 def build_preview_boards(canvas: Canvas, cfg: dict, raw: list[dict],
                          current_term: str) -> list[dict]:
     """Build a read-only board for every term that is not yet the current one.
@@ -1984,17 +2030,22 @@ def build_preview_boards(canvas: Canvas, cfg: dict, raw: list[dict],
                 continue
             sem_cfg = {**cfg, "semester": semester}
             courses = select_courses(canvas, sem_cfg, raw=raw, term_override=name)
-            if not courses:
+            items = build_items(canvas, courses, sem_cfg) if courses else []
+            cards = [course_dict(c) for c in courses]
+            pending = unpublished_courses_for_term(
+                canvas, name, {str(c.canvas_id) for c in courses})
+            if not cards and not pending:
                 continue
-            items = build_items(canvas, courses, sem_cfg)
+            cards += pending
             slug = re.sub(r"[^a-z0-9]+", "-", semester["name"].lower()).strip("-")
             payload = {
                 "generated_at": datetime.now(timezone.utc).isoformat(),
                 "semester": semester,
-                "courses": [course_dict(c) for c in courses],
+                "courses": cards,
                 "items": [asdict(i) for i in items],
                 "totals": summarize(items),
                 "coverage": None,
+                "unpublished_courses": len(pending),
                 "other_terms": [], "term_meta": {}, "rollover": None,
                 "roster_change": None, "archives": [],
                 # NOT named "upcoming": data.json already uses that key for the
@@ -2011,12 +2062,14 @@ def build_preview_boards(canvas: Canvas, cfg: dict, raw: list[dict],
             previews.append({
                 "slug": slug, "name": semester["name"],
                 "file": f"upcoming/{slug}.json",
-                "items": len(items), "courses": len(courses),
+                "items": len(items), "courses": len(cards),
+                "unpublished_courses": len(pending),
                 "start_date": semester["start_date"],
                 "generated_at": payload["generated_at"],
                 "upcoming": True,
             })
-            print(f"  ▸ preview: {semester['name']} — {len(courses)} course(s), "
+            print(f"  ▸ preview: {semester['name']} — {len(courses)} published "
+                  f"course(s) + {len(pending)} awaiting publication, "
                   f"{len(items)} item(s), starts {semester['start_date']}")
         except Exception as exc:
             print(f"  ⚠ preview for {name!r} failed ({type(exc).__name__}: {exc}); "

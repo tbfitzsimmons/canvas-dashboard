@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T03:05:24.809220+00:00",
+  "generated_at": "2026-12-19T15:16:09.600687+00:00",
   "semester": {
     "name": "Fall 2026",
     "start_date": "2026-08-24",
@@ -4554,7 +4554,7 @@
     "lecture": 1
   },
   "coverage": {
-    "verified_at": "2026-12-19T03:05:14.921584+00:00",
+    "verified_at": "2026-12-19T15:15:57.802204+00:00",
     "assignments": {
       "total": 43,
       "captured": 43
@@ -4739,8 +4739,9 @@
       "file": "upcoming/winter-2026-mini.json",
       "items": 4,
       "courses": 1,
+      "unpublished_courses": 0,
       "start_date": "2026-12-07",
-      "generated_at": "2026-12-19T03:05:17.264618+00:00",
+      "generated_at": "2026-12-19T15:16:00.673868+00:00",
       "upcoming": true
     },
     {
@@ -4748,9 +4749,10 @@
       "name": "Spring 2027",
       "file": "upcoming/spring-2027.json",
       "items": 53,
-      "courses": 1,
+      "courses": 4,
+      "unpublished_courses": 3,
       "start_date": "2027-01-11",
-      "generated_at": "2026-12-19T03:05:24.807200+00:00",
+      "generated_at": "2026-12-19T15:16:09.595416+00:00",
       "upcoming": true
     }
   ],

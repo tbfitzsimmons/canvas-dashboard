@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T03:03:37.693655+00:00",
+  "generated_at": "2026-12-19T15:16:09.595416+00:00",
   "semester": {
     "name": "Spring 2027",
     "start_date": "2027-01-11",
@@ -18,6 +18,45 @@
       "color_tag_fg": "#38426C",
       "canvas_url": "https://naropa.instructure.com/courses/10036",
       "zoom_url": ""
+    },
+    {
+      "id": "unpub-9885",
+      "canvas_id": "9885",
+      "code": "CMHC-609E-LA",
+      "name": "Research & Prog Evaluation",
+      "instructor": "",
+      "color_bar": "#9aa4b2",
+      "color_tag_bg": "#eef1f5",
+      "color_tag_fg": "#5b6672",
+      "canvas_url": "",
+      "zoom_url": "",
+      "unpublished": true
+    },
+    {
+      "id": "unpub-9897",
+      "canvas_id": "9897",
+      "code": "CMHC-617E-LA",
+      "name": "Capstone I & II",
+      "instructor": "",
+      "color_bar": "#9aa4b2",
+      "color_tag_bg": "#eef1f5",
+      "color_tag_fg": "#5b6672",
+      "canvas_url": "",
+      "zoom_url": "",
+      "unpublished": true
+    },
+    {
+      "id": "unpub-9850",
+      "canvas_id": "9850",
+      "code": "CMHC-624E-LC",
+      "name": "Internship II",
+      "instructor": "",
+      "color_bar": "#9aa4b2",
+      "color_tag_bg": "#eef1f5",
+      "color_tag_fg": "#5b6672",
+      "canvas_url": "",
+      "zoom_url": "",
+      "unpublished": true
     }
   ],
   "items": [
@@ -933,6 +972,7 @@
     "exam": 2
   },
   "coverage": null,
+  "unpublished_courses": 3,
   "other_terms": [],
   "term_meta": {},
   "rollover": null,
