@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-12-19T03:03:29.357668+00:00",
+  "semester": {
+    "name": "Winter 2026 Mini",
+    "start_date": "2026-12-07",
+    "weeks": 4,
+    "canvas_term_name": "Winter 2026 Mini Semester"
+  },
+  "courses": [
+    {
+      "id": "course1",
+      "canvas_id": 10130,
+      "code": "CMHC-623E-LC",
+      "name": "Winter Intersession Internship",
+      "instructor": "Dee Strbiak",
+      "color_bar": "#3D4A7C",
+      "color_tag_bg": "#DDE0EB",
+      "color_tag_fg": "#38426C",
+      "canvas_url": "https://naropa.instructure.com/courses/10130",
+      "zoom_url": ""
+    }
+  ],
+  "items": [
+    {
+      "week": 1,
+      "courseId": "course1",
+      "type": "assignment",
+      "title": "Update Hours in Supervision Assist",
+      "detail": "Weekly hours log",
+      "due": "Sun",
+      "due_date": "2026-12-13T23:59:00",
+      "link": "https://app.supervisionassist.com/",
+      "points": null,
+      "canvas_id": "synthetic:supervision_assist:course1:wk1",
+      "source": "synthetic",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": ""
+    },
+    {
+      "week": 2,
+      "courseId": "course1",
+      "type": "assignment",
+      "title": "Update Hours in Supervision Assist",
+      "detail": "Weekly hours log",
+      "due": "Sun",
+      "due_date": "2026-12-20T23:59:00",
+      "link": "https://app.supervisionassist.com/",
+      "points": null,
+      "canvas_id": "synthetic:supervision_assist:course1:wk2",
+      "source": "synthetic",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": ""
+    },
+    {
+      "week": 3,
+      "courseId": "course1",
+      "type": "assignment",
+      "title": "Update Hours in Supervision Assist",
+      "detail": "Weekly hours log",
+      "due": "Sun",
+      "due_date": "2026-12-27T23:59:00",
+      "link": "https://app.supervisionassist.com/",
+      "points": null,
+      "canvas_id": "synthetic:supervision_assist:course1:wk3",
+      "source": "synthetic",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": ""
+    },
+    {
+      "week": 4,
+      "courseId": "course1",
+      "type": "assignment",
+      "title": "Update Hours in Supervision Assist",
+      "detail": "Weekly hours log",
+      "due": "Sun",
+      "due_date": "2027-01-03T23:59:00",
+      "link": "https://app.supervisionassist.com/",
+      "points": null,
+      "canvas_id": "synthetic:supervision_assist:course1:wk4",
+      "source": "synthetic",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": ""
+    }
+  ],
+  "totals": {
+    "reading": 0,
+    "video": 0,
+    "discussion": 0,
+    "paper": 0,
+    "assignment": 4,
+    "quiz": 0,
+    "exam": 0
+  },
+  "coverage": null,
+  "other_terms": [],
+  "term_meta": {},
+  "rollover": null,
+  "roster_change": null,
+  "archives": [],
+  "is_upcoming": true,
+  "starts_on": "2026-12-07"
+}

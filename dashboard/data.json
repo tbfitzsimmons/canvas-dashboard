@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T02:33:03.872277+00:00",
+  "generated_at": "2026-12-19T03:03:37.700702+00:00",
   "semester": {
     "name": "Fall 2026",
     "start_date": "2026-08-24",
@@ -4554,7 +4554,7 @@
     "lecture": 1
   },
   "coverage": {
-    "verified_at": "2026-12-17T02:33:03.869902+00:00",
+    "verified_at": "2026-12-19T03:03:26.865112+00:00",
     "assignments": {
       "total": 43,
       "captured": 43
@@ -4581,7 +4581,12 @@
     }
   },
   "other_terms": [
-    "Spring 2027 Semester",
+    "Fall 2025 Semester",
+    "Fall 2026 Semester",
+    "Spring 2025 Semester",
+    "Spring 2026 Semester",
+    "Summer 2025 Semester",
+    "Summer 2026 Semester",
     "Winter 2026 Mini Semester"
   ],
   "term_meta": {
@@ -4591,7 +4596,8 @@
       "end_at": "2026-12-22T06:59:00Z",
       "courses": 5,
       "enrollment_states": [
-        "active"
+        "active",
+        "completed"
       ]
     },
     "Winter 2026 Mini Semester": {
@@ -4619,6 +4625,51 @@
       "courses": 1,
       "enrollment_states": [
         "active"
+      ]
+    },
+    "Spring 2025 Semester": {
+      "id": "253",
+      "start_at": "2025-01-13T07:00:00Z",
+      "end_at": "2025-05-19T06:00:00Z",
+      "courses": 4,
+      "enrollment_states": [
+        "completed"
+      ]
+    },
+    "Summer 2025 Semester": {
+      "id": "254",
+      "start_at": "2025-05-19T06:00:00Z",
+      "end_at": "2025-08-27T05:59:00Z",
+      "courses": 5,
+      "enrollment_states": [
+        "completed"
+      ]
+    },
+    "Spring 2026 Semester": {
+      "id": "256",
+      "start_at": "2026-01-12T07:00:00Z",
+      "end_at": "2026-05-20T05:59:00Z",
+      "courses": 5,
+      "enrollment_states": [
+        "completed"
+      ]
+    },
+    "Fall 2025 Semester": {
+      "id": "255",
+      "start_at": "2025-08-25T06:00:00Z",
+      "end_at": "2025-12-31T07:00:00Z",
+      "courses": 5,
+      "enrollment_states": [
+        "completed"
+      ]
+    },
+    "Summer 2026 Semester": {
+      "id": "257",
+      "start_at": "2026-05-18T06:00:00Z",
+      "end_at": "2026-08-22T05:59:00Z",
+      "courses": 6,
+      "enrollment_states": [
+        "completed"
       ]
     }
   },
@@ -4679,6 +4730,28 @@
       "courses": 4,
       "start_date": "2025-01-13",
       "backfilled": true
+    }
+  ],
+  "upcoming": [
+    {
+      "slug": "winter-2026-mini",
+      "name": "Winter 2026 Mini",
+      "file": "upcoming/winter-2026-mini.json",
+      "items": 4,
+      "courses": 1,
+      "start_date": "2026-12-07",
+      "generated_at": "2026-12-19T03:03:29.357668+00:00",
+      "upcoming": true
+    },
+    {
+      "slug": "spring-2027",
+      "name": "Spring 2027",
+      "file": "upcoming/spring-2027.json",
+      "items": 53,
+      "courses": 1,
+      "start_date": "2027-01-11",
+      "generated_at": "2026-12-19T03:03:37.693655+00:00",
+      "upcoming": true
     }
   ],
   "frozen": false,

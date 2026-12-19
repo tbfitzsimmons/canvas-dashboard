@@ -47,6 +47,7 @@ ROOT = Path(__file__).parent
 CONFIG_PATH = ROOT / "config.json"
 DATA_PATH = ROOT / "dashboard" / "data.json"
 ARCHIVE_DIR = ROOT / "dashboard" / "archive"
+UPCOMING_DIR = ROOT / "dashboard" / "upcoming"
 
 # Course color palette — assigned in enrollment order.
 PALETTE = [
@@ -988,11 +989,24 @@ def pick_active_term(cfg: dict) -> tuple[str, dict] | None:
             candidates.append((start, name, meta))
 
     if not candidates:
-        return None
+        return []
     candidates.sort(key=lambda t: t[0])
-    _, name, meta = candidates[0]   # the NEXT term, not the furthest-future one
-    derived = derive_semester(name, meta)
-    return (name, derived) if derived else None
+    # Return EVERY candidate in start order, not just the first.
+    #
+    # This used to return candidates[0] alone, and the caller dropped the whole
+    # rollover if that one term was too thin. On 2026-12-22 that would have
+    # bitten: Jennifer is in a "Winter 2026 Mini Semester" (starts 12-10, one
+    # course, currently an empty shell) which sorts AHEAD of Spring 2027
+    # (01-11). An empty Winter would have blocked Spring from ever being
+    # considered, and a Winter that published 15 items would have handed the
+    # board to a one-course intersession. "Too thin to be the board" is a
+    # reason to try the next term, not to stop looking.
+    out = []
+    for _start, name, meta in candidates:
+        derived = derive_semester(name, meta)
+        if derived:
+            out.append((name, derived))
+    return out
 
 
 def fetch_raw_courses(canvas: Canvas, cfg: dict,
@@ -1906,6 +1920,121 @@ def verify_coverage(canvas: Canvas, courses: list[Course], items: list[Item]) ->
     }
 
 
+
+def _upcoming_index() -> list[dict]:
+    p = UPCOMING_DIR / "index.json"
+    try:
+        return json.loads(p.read_text()) if p.exists() else []
+    except Exception:
+        return []
+
+
+def build_preview_boards(canvas: Canvas, cfg: dict, raw: list[dict],
+                         current_term: str) -> list[dict]:
+    """Build a read-only board for every term that is not yet the current one.
+
+    WHY THIS EXISTS
+        Until now, seeing a semester and the board ROLLING OVER to it were the
+        same event. That coupling caused both of this month's failures: an
+        early rollover handed Jennifer's board to Spring 2027 during Fall
+        finals, and the fix that stopped it left Spring invisible for 24 days
+        while she wanted to plan against it. Neither is really about rollover —
+        they are about visibility, and visibility should not cost her the board
+        she is working from.
+
+        A preview board decouples them. Spring 2027 is readable today; Fall
+        2026 stays current until its Canvas term actually ends on 12-22.
+
+    REBUILT EVERY SYNC, deliberately. The whole point is "as soon as it is
+    available": an upcoming term is an empty shell until professors publish,
+    and a board built once in December would still show that empty shell in
+    January. Each sync rewrites it, so new assignments appear on the next run
+    after they are posted.
+
+    Writes dashboard/upcoming/, NOT dashboard/archive/. The archive tools
+    (build_archive_urls.py, repoint_external_links.py) discover boards from
+    the archive directory, and a future term has no Drive copies to map; it
+    would be noise in their reports at best.
+
+    Never raises. A preview is a convenience, and failing to build one must
+    not cost the sync its real work.
+    """
+    previews: list[dict] = []
+    for name, meta in sorted(TERM_META.items(),
+                             key=lambda kv: kv[1].get("start_at") or ""):
+        if name == current_term or not _looks_like_semester(name):
+            continue
+        if not meta.get("courses"):
+            continue
+        start = parse_iso(meta.get("start_at"))
+        end = parse_iso(meta.get("end_at"))
+        now = datetime.now(timezone.utc)
+        # Only terms that have not finished. A finished term belongs in the
+        # archive, which is a different thing with different rendering.
+        if end and now >= end:
+            continue
+        # And only terms at or after the current one, so a preview can never
+        # resurrect a concluded semester as "upcoming".
+        cur_start = parse_iso((TERM_META.get(current_term) or {}).get("start_at"))
+        if start and cur_start and start <= cur_start:
+            continue
+        try:
+            semester = derive_semester(name, meta)
+            if not semester:
+                continue
+            sem_cfg = {**cfg, "semester": semester}
+            courses = select_courses(canvas, sem_cfg, raw=raw, term_override=name)
+            if not courses:
+                continue
+            items = build_items(canvas, courses, sem_cfg)
+            slug = re.sub(r"[^a-z0-9]+", "-", semester["name"].lower()).strip("-")
+            payload = {
+                "generated_at": datetime.now(timezone.utc).isoformat(),
+                "semester": semester,
+                "courses": [course_dict(c) for c in courses],
+                "items": [asdict(i) for i in items],
+                "totals": summarize(items),
+                "coverage": None,
+                "other_terms": [], "term_meta": {}, "rollover": None,
+                "roster_change": None, "archives": [],
+                # NOT named "upcoming": data.json already uses that key for the
+                # LIST of upcoming terms the picker renders, and loadSemester
+                # copies that list onto whichever board is loaded. A board-level
+                # flag of the same name gets clobbered by the array, which made
+                # the preview render as a live board with tickable checkboxes.
+                "is_upcoming": True,
+                "starts_on": semester["start_date"],
+            }
+            UPCOMING_DIR.mkdir(parents=True, exist_ok=True)
+            (UPCOMING_DIR / f"{slug}.json").write_text(
+                json.dumps(payload, indent=2, ensure_ascii=False))
+            previews.append({
+                "slug": slug, "name": semester["name"],
+                "file": f"upcoming/{slug}.json",
+                "items": len(items), "courses": len(courses),
+                "start_date": semester["start_date"],
+                "generated_at": payload["generated_at"],
+                "upcoming": True,
+            })
+            print(f"  ▸ preview: {semester['name']} — {len(courses)} course(s), "
+                  f"{len(items)} item(s), starts {semester['start_date']}")
+        except Exception as exc:
+            print(f"  ⚠ preview for {name!r} failed ({type(exc).__name__}: {exc}); "
+                  f"continuing")
+
+    UPCOMING_DIR.mkdir(parents=True, exist_ok=True)
+    (UPCOMING_DIR / "index.json").write_text(
+        json.dumps(previews, indent=2, ensure_ascii=False))
+    # Remove stale preview files for terms that are no longer upcoming — a term
+    # that has since become current must not linger as a ghost in the picker.
+    keep = {e["slug"] for e in previews}
+    for f in UPCOMING_DIR.glob("*.json"):
+        if f.stem != "index" and f.stem not in keep:
+            f.unlink()
+            print(f"  ▸ preview retired: {f.stem} (now current or concluded)")
+    return previews
+
+
 def write_data(courses: list[Course], items: list[Item], cfg: dict,
                coverage: dict | None = None, rollover: dict | None = None,
                roster_change: dict | None = None) -> None:
@@ -1923,6 +2052,7 @@ def write_data(courses: list[Course], items: list[Item], cfg: dict,
         "rollover": rollover,
         "roster_change": roster_change,
         "archives": _archive_index(),
+        "upcoming": _upcoming_index(),
         "frozen": bool(cfg.get("frozen")),
         "access_ends": cfg.get("access_ends") or ACCESS_ENDS_DEFAULT,
     }
@@ -2415,7 +2545,23 @@ def main() -> int:
     if args.backfill:
         return backfill_term(canvas, cfg, args.backfill)
 
-    raw_courses = fetch_raw_courses(canvas, cfg)
+    # "completed" is included deliberately. Canvas concludes an enrolment the
+    # moment a course wraps, which can happen WEEKS before the term ends — on
+    # 2026-12-18 CMHC-520E "Semester 5" flipped to completed while the Fall
+    # 2026 term still ran to 12-22 and the course was still workflow_state
+    # "available". The active-only fetch dropped it, and 24 items disappeared
+    # from the board with no error.
+    #
+    # The real danger was downstream: archive_current_semester() builds the
+    # archive from these same courses, so the Fall 2026 archive written at
+    # rollover would have omitted that course PERMANENTLY, after Canvas access
+    # ends. A course that concluded mid-term is still part of that semester.
+    #
+    # Safe to widen: select_courses() filters by term name, so completed
+    # courses from earlier terms cannot leak onto the current board. It only
+    # restores the ones that belong to the term being built.
+    raw_courses = fetch_raw_courses(
+        canvas, cfg, states=("active", "invited_or_pending", "completed"))
 
     # ── Automatic semester rollover ────────────────────────────────────────
     # Everything the old manual checklist asked for is derivable from Canvas's
@@ -2455,13 +2601,13 @@ def main() -> int:
     print(f"  ▸ board currently showing: {configured_term}")
     rollover_info: dict | None = None
     if cfg.get("auto_rollover", True) and not forced_term:
-        picked = pick_active_term(cfg)
-        if picked and picked[0] != configured_term:
-            cand_name, cand_semester = picked
+        threshold = int(cfg.get("rollover_min_items", 15))
+        for cand_name, cand_semester in pick_active_term(cfg):
+            if cand_name == configured_term:
+                continue
             print(f'\n→ Candidate new term detected: "{cand_name}"')
             cand_courses = select_courses(canvas, cfg, raw=raw_courses, term_override=cand_name)
             cand_items = build_items(canvas, cand_courses, {**cfg, "semester": cand_semester})
-            threshold = int(cfg.get("rollover_min_items", 15))
             if len(cand_items) >= threshold:
                 print(f"  ✓ {cand_name}: {len(cand_courses)} course(s), {len(cand_items)} items "
                       f"— content is live, rolling over")
@@ -2473,10 +2619,12 @@ def main() -> int:
                 archive_current_semester(cfg)
                 cfg = {**cfg, "semester": cand_semester}
                 configured_term = cand_name
-            else:
-                print(f"  ⏸ {cand_name}: only {len(cand_items)} item(s) so far "
-                      f"(need {threshold}) — professors haven't published content yet.")
-                print(f'     Staying on "{configured_term}". Will re-check next sync.')
+                break
+            print(f"  ⏸ {cand_name}: only {len(cand_items)} item(s) so far "
+                  f"(need {threshold}) — professors haven't published content yet. "
+                  f"Trying the next candidate.")
+        else:
+            print(f'     Staying on "{configured_term}". Will re-check next sync.')
 
     courses = select_courses(canvas, cfg, raw=raw_courses, term_override=configured_term)
     if not courses:
@@ -2523,6 +2671,11 @@ def main() -> int:
     adopt_zoom_from_items(courses, all_items)
 
     roster_change = assert_no_regression(all_items, courses, cfg)
+
+    # Preview boards BEFORE write_data, so data.json's "upcoming" list reflects
+    # what was just built rather than the previous run's.
+    if not forced_term:
+        build_preview_boards(canvas, cfg, raw_courses, configured_term)
 
     write_data(courses, all_items, cfg, coverage, rollover_info, roster_change)
     return 0

@@ -73,6 +73,12 @@
     padding: 10px 14px; border-radius: 8px; margin-bottom: 16px;
     font-size: 13px; line-height: 1.4;
   }
+    .upcoming-banner { background: #eef7f1; border: 1px solid #bcd9c7; color: #27483a;
+      padding: .7rem .9rem; border-radius: 6px; margin: 0 0 .8rem; font-size: .92rem;
+      line-height: 1.45; }
+    @media (prefers-color-scheme: dark) {
+      .upcoming-banner { background: #1b2a22; border-color: #2f5341; color: #c3dcce; }
+    }
     .frozen-banner { background: #eef2f7; border: 1px solid #c3cfdd; color: #2f3e4f;
       padding: .7rem .9rem; border-radius: 6px; margin: 0 0 .8rem; font-size: .92rem;
       line-height: 1.45; }
@@ -939,7 +945,11 @@ function pickMark(a, b) {
 // Summer 2026 is deliberately NOT covered: it was archived by the rollover with
 // her real check-offs intact, and those stay visible and accurate.
 function isReadOnlySemester() {
-  return !!(STATE.data && STATE.data.archived === true);
+  // Upcoming terms are read-only for the same reason concluded ones are: the
+  // board is not a to-do list she is working, and tickable controls on work
+  // that has not started would read as "0/53 done" against a term that has
+  // not begun.
+  return !!(STATE.data && (STATE.data.archived === true || STATE.data.is_upcoming === true));
 }
 
 function isItemDone(it) {
@@ -1651,7 +1661,11 @@ function renderSemesterPicker(d) {
     bits.push(`<div class="sync-notice" style="font-size:11px;color:#92400E;">📅 Rolled over to <strong>${escapeHtml(rolled.to)}</strong>. ${escapeHtml(rolled.from || 'The previous semester')} is retired but retained — pick it below to look back. Its check-offs are untouched.</div>`);
   }
   if (VIEWING_ARCHIVE) {
-    bits.push(`<div class="sync-notice" style="font-size:11px;color:#92400E;">👓 Viewing an archived semester (read-only history). Ticks show what you completed. <a href="#" onclick="event.preventDefault(); loadSemester(null);">back to current</a></div>`);
+    // An upcoming term is read-only for a different reason than a finished
+    // one, and calling it "archived history" would simply be wrong.
+    bits.push(STATE.data?.is_upcoming === true
+      ? `<div class="sync-notice" style="font-size:11px;color:#27483A;">🗓 Viewing an upcoming semester (read-only preview) — it has not started yet. <a href="#" onclick="event.preventDefault(); loadSemester(null);">back to current</a></div>`
+      : `<div class="sync-notice" style="font-size:11px;color:#92400E;">👓 Viewing an archived semester (read-only history). Ticks show what you completed. <a href="#" onclick="event.preventDefault(); loadSemester(null);">back to current</a></div>`);
     // Links on an archived board still point at Canvas. That access ends after
     // graduation, so a semester whose content was never pulled into Drive is a
     // countdown, not a footnote. Surfaced quietly, only while viewing it.
@@ -1660,8 +1674,16 @@ function renderSemesterPicker(d) {
       bits.push(`<div class="token-warn">📦 <strong>${escapeHtml(meta.name)} materials are not yet copied to Google Drive.</strong> Links below point at Canvas, which Naropa withdraws after graduation. Run the archive capture for this term while access lasts.</div>`);
     }
   }
-  if (archives.length) {
-    const opts = [`<option value="">${escapeHtml(CURRENT_DATA?.semester?.name || 'Current')} (current)</option>`]
+  const upcoming = CURRENT_DATA?.upcoming || [];
+  if (archives.length || upcoming.length) {
+    // Upcoming first: a term she has not started is what she is most likely
+    // reaching for while planning, and it reads oddly below four finished ones.
+    const opts = upcoming.map(u =>
+        `<option value="${escapeAttr(u.slug)}" ${VIEWING_ARCHIVE === u.slug ? 'selected' : ''}>${escapeHtml(u.name)} — upcoming${u.items ? `, ${u.items} items` : ', nothing posted yet'}</option>`)
+      // Must carry `selected` explicitly: with upcoming terms listed ABOVE it,
+      // a <select> with nothing marked falls back to its first option, so the
+      // picker claimed "Winter 2026 Mini" while the board showed Fall 2026.
+      .concat([`<option value="" ${VIEWING_ARCHIVE ? '' : 'selected'}>${escapeHtml(CURRENT_DATA?.semester?.name || 'Current')} (current)</option>`])
       .concat(archives.map(a =>
         `<option value="${escapeAttr(a.slug)}" ${VIEWING_ARCHIVE === a.slug ? 'selected' : ''}>${escapeHtml(a.name)} — ${a.items} items</option>`));
     bits.push(`<div class="sync-notice" style="font-size:11px;">Semester: <select onchange="loadSemester(this.value || null)" style="font-size:11px;padding:1px 4px;">${opts.join('')}</select></div>`);
@@ -1678,13 +1700,15 @@ async function loadSemester(slug) {
       VIEWING_ARCHIVE = null;
       STATE.data = CURRENT_DATA;
     } else {
-      const entry = (CURRENT_DATA.archives || []).find(a => a.slug === slug);
+      const entry = (CURRENT_DATA.archives || []).find(a => a.slug === slug)
+                 || (CURRENT_DATA.upcoming || []).find(u => u.slug === slug);
       if (!entry) return;
       const res = await fetch(entry.file + '?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const archived = await res.json();
       // Carry the archive list forward so the picker still renders
       archived.archives = CURRENT_DATA.archives;
+      archived.upcoming = CURRENT_DATA.upcoming;
       VIEWING_ARCHIVE = slug;
       STATE.data = archived;
     }
@@ -1728,7 +1752,24 @@ function renderRosterChange(rc) {
 // A board stops being live for two different reasons that look identical here:
 // it is a past semester (archived), or Canvas access has ended (frozen).
 function isLiveBoard(d) {
-  return !!d && !d.frozen && d.archived !== true;
+  return !!d && !d.frozen && d.archived !== true && d.is_upcoming !== true;
+}
+
+function renderUpcomingBanner(d) {
+  // An upcoming board is neither live nor archived, and saying nothing would
+  // leave it looking like a current semester with no work in it. Say plainly
+  // that it has not started and that it refills as professors post.
+  if (!d || d.is_upcoming !== true) return '';
+  const starts = d.starts_on ? new Date(d.starts_on + 'T00:00:00') : null;
+  const nice = starts && !isNaN(starts)
+    ? starts.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })
+    : null;
+  const n = (d.items || []).length;
+  const body = n
+    ? `${n} item${n === 1 ? '' : 's'} posted so far. More appear as professors publish them — this board rebuilds on every sync.`
+    : `Nothing has been posted yet. This board rebuilds on every sync, so work will appear here as soon as professors publish it.`;
+  return `<div class="upcoming-banner">🗓 <strong>Upcoming semester${nice ? ' — starts ' + nice : ''}.</strong>
+    Read-only preview for planning; it is not your current board. ${body}</div>`;
 }
 
 function renderFrozenBanner(d) {
@@ -1770,6 +1811,7 @@ function render() {
 
   root.innerHTML = `
     ${renderFrozenBanner(d)}
+    ${renderUpcomingBanner(d)}
     ${isLiveBoard(d) ? renderTokenWarning(d.token_expires_live || d.token_expires) : ''}
     ${(isLiveBoard(d) && veryStale) ? `<div class="token-warn expired">⚠ <strong>This board stopped updating ${Math.floor(staleHrs/24)} days ago.</strong> The Monday sync is failing — most often an expired Canvas token. New assignments will NOT appear until it's fixed. <a href="https://github.com/${repoSlug()}/actions/workflows/sync.yml" target="_blank">Check the sync log ↗</a></div>` : ''}
     ${isLiveBoard(d) ? renderCoverageBanner(d.coverage) : ''}
