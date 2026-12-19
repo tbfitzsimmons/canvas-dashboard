@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T03:03:37.700702+00:00",
+  "generated_at": "2026-12-19T03:05:24.809220+00:00",
   "semester": {
     "name": "Fall 2026",
     "start_date": "2026-08-24",
@@ -4554,7 +4554,7 @@
     "lecture": 1
   },
   "coverage": {
-    "verified_at": "2026-12-19T03:03:26.865112+00:00",
+    "verified_at": "2026-12-19T03:05:14.921584+00:00",
     "assignments": {
       "total": 43,
       "captured": 43
@@ -4740,7 +4740,7 @@
       "items": 4,
       "courses": 1,
       "start_date": "2026-12-07",
-      "generated_at": "2026-12-19T03:03:29.357668+00:00",
+      "generated_at": "2026-12-19T03:05:17.264618+00:00",
       "upcoming": true
     },
     {
@@ -4750,7 +4750,7 @@
       "items": 53,
       "courses": 1,
       "start_date": "2027-01-11",
-      "generated_at": "2026-12-19T03:03:37.693655+00:00",
+      "generated_at": "2026-12-19T03:05:24.807200+00:00",
       "upcoming": true
     }
   ],
