@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:15:42.679197+00:00",
+  "generated_at": "2026-12-28T15:31:26.301735+00:00",
   "semester": {
     "name": "Spring 2027",
     "start_date": "2027-01-11",
@@ -1763,7 +1763,7 @@
     "exam": 2
   },
   "coverage": {
-    "verified_at": "2026-12-27T17:15:42.676565+00:00",
+    "verified_at": "2026-12-28T15:31:26.300325+00:00",
     "assignments": {
       "total": 22,
       "captured": 22
@@ -1880,11 +1880,7 @@
       ]
     }
   },
-  "rollover": {
-    "from": "Fall 2026",
-    "to": "Spring 2027",
-    "at": "2026-12-27T17:15:32.378245+00:00"
-  },
+  "rollover": null,
   "roster_change": null,
   "archives": [
     {
