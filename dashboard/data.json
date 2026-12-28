@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T16:26:16.650274+00:00",
+  "generated_at": "2026-12-28T20:31:58.856056+00:00",
   "semester": {
     "name": "Spring 2027",
     "start_date": "2027-01-11",
@@ -1763,7 +1763,7 @@
     "exam": 2
   },
   "coverage": {
-    "verified_at": "2026-12-28T16:26:16.648667+00:00",
+    "verified_at": "2026-12-28T20:31:58.854830+00:00",
     "assignments": {
       "total": 22,
       "captured": 22
