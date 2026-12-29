@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T22:12:20.870338+00:00",
+  "generated_at": "2026-12-29T21:12:00.424627+00:00",
   "semester": {
     "name": "Spring 2027",
     "start_date": "2027-01-11",
@@ -31,7 +31,7 @@
       "color_tag_bg": "#D2E6EA",
       "color_tag_fg": "#0F5763",
       "canvas_url": "https://naropa.instructure.com/courses/9850",
-      "zoom_url": "https://naropa.zoom.us/my/dee.strbiak"
+      "zoom_url": ""
     }
   ],
   "items": [
@@ -1763,7 +1763,7 @@
     "exam": 2
   },
   "coverage": {
-    "verified_at": "2026-12-28T22:12:20.868988+00:00",
+    "verified_at": "2026-12-29T21:12:00.423298+00:00",
     "assignments": {
       "total": 22,
       "captured": 22
