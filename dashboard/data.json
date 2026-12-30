@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T16:36:21.233618+00:00",
+  "generated_at": "2026-12-30T16:38:58.414236+00:00",
   "semester": {
     "name": "Spring 2027",
     "start_date": "2027-01-11",
@@ -2560,7 +2560,7 @@
     "exam": 2
   },
   "coverage": {
-    "verified_at": "2026-12-30T16:36:21.048928+00:00",
+    "verified_at": "2026-12-30T16:38:58.109497+00:00",
     "assignments": {
       "total": 30,
       "captured": 30
@@ -2678,15 +2678,7 @@
     }
   },
   "rollover": null,
-  "roster_change": {
-    "at": "2026-12-30T16:36:21.051460+00:00",
-    "dropped": [],
-    "added": [
-      "CMHC-609E-LA"
-    ],
-    "courses_before": 2,
-    "courses_after": 3
-  },
+  "roster_change": null,
   "archives": [
     {
       "slug": "fall-2026",
