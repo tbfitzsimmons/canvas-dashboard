@@ -1029,27 +1029,6 @@ async function fetchRemote() {
   REMOTE_BLOB = await res.json();
 }
 
-// The weekly "Update Hours" item used to be keyed on the course's position in
-// the list ("course2"), which changes when a course is added. Carry any tick
-// made under the old key to the stable one. Live board only.
-function migrateMarks() {
-  if (!STATE.data || isReadOnlySemester()) return false;
-  const target = {};
-  for (const it of STATE.data.items || []) {
-    const m = /^synthetic:supervision_assist:\d+:wk(\d+)$/.exec(it.canvas_id || '');
-    if (m) target[m[1]] = it.canvas_id;
-  }
-  let moved = false;
-  for (const id of Object.keys(MARKS)) {
-    const m = /^synthetic:supervision_assist:course\d+:wk(\d+)$/.exec(id);
-    const to = m && target[m[1]];
-    if (!to) continue;
-    const w = pickMark(MARKS[to] ? normalizeMark(MARKS[to]) : null, normalizeMark(MARKS[id]));
-    if (!MARKS[to] || MARKS[to].ts !== w.ts || MARKS[to].c !== w.c) { MARKS[to] = w; moved = true; }
-  }
-  return moved;
-}
-
 // Per-item merge of the last-fetched remote state into MARKS: latest timestamp
 // wins (see pickMark). This makes UNCHECKS durable — a {c:false, ts} tombstone
 // beats a stale device's {c:true, ts:older}. An empty remote bucket is harmless:
@@ -1065,7 +1044,6 @@ function mergeRemote() {
     if (!l || w.c !== l.c || w.ts !== l.ts) { MARKS[id] = w; localChanged = true; }
     if (!r || w.c !== r.c || w.ts !== r.ts) { remoteStale = true; }
   }
-  if (migrateMarks()) { localChanged = true; remoteStale = true; }
   if (localChanged) {
     rebuildChecked();
     persistLocal();

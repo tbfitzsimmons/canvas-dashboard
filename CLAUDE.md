@@ -720,7 +720,9 @@ it, sync.py carries it forward, and the page ignores it until the board freezes.
 
 **Course ids are `c<canvas id>`**, not `course1..n`. Positions moved whenever a
 course was added, taking check-offs, colours and collapsed columns with them.
-index.html moves old "Update Hours" ticks to the new key (`migrateMarks`).
+Old "Update Hours" ticks (`…:course2:wkN`) are deliberately NOT carried over: that
+key was shared by every semester, so Summer and Fall ticks were showing up as
+done on Spring. A migration was tried on 2026-12-30 and copied exactly that error.
 
 **Check-offs read, merge, then write** on every save (`saveOnce`). Do not go back
 to writing a blob built from the last page load: that is how one device's tick
