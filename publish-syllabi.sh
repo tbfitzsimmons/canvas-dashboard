@@ -34,7 +34,7 @@
 #
 set -euo pipefail
 
-SRC="${1:-$HOME/Documents/Naropa Archive/dashboard-syllabi.json}"
+SRC="${1:-$HOME/Naropa Archive/dashboard-syllabi.json}"
 DEST_DIR="$(cd "$(dirname "$0")" && pwd)/dashboard"
 DEST="$DEST_DIR/syllabi.json"
 

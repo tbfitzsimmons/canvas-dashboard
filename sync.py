@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -224,7 +225,7 @@ class Item:
 
 @dataclass
 class Course:
-    id: str           # internal id, e.g. "course1"
+    id: str           # internal id, "c<canvas id>"
     canvas_id: int
     code: str
     name: str
@@ -572,6 +573,9 @@ def _readable_title_from_url(href: str, page_title: str = "") -> str:
     """Build a human-readable title for a link whose visible text is unusable
     (a bare URL, or something like "Link"). Prefers the file name, then the
     page the link came from, then the domain."""
+    # A Zoom recording link is a random token; "407mHU50Al47wq6aXHL…" told her nothing.
+    if re.search(r"zoom\.us/rec(ording)?/", href or ""):
+        return f"{page_title.strip()} — Zoom recording" if page_title.strip() else "Zoom recording"
     try:
         parsed = urlparse(href)
     except Exception:
@@ -1067,6 +1071,30 @@ def fetch_raw_courses(canvas: Canvas, cfg: dict,
     return raw
 
 
+def _stable_palettes(ids: list[int]) -> dict[int, dict]:
+    """A colour per course that does not change when another course appears.
+
+    Courses already on the published board keep their colour; new ones take the
+    first colour not in use."""
+    published: dict[int, str] = {}
+    try:
+        for c in json.loads(DATA_PATH.read_text()).get("courses") or []:
+            if not c.get("unpublished"):
+                published[int(c["canvas_id"])] = c.get("color_bar") or ""
+    except Exception:
+        pass
+    by_bar = {p["bar"]: p for p in PALETTE}
+    out = {i: by_bar[published[i]] for i in ids if published.get(i) in by_bar}
+    used = {p["bar"] for p in out.values()}
+    for i in ids:
+        if i in out:
+            continue
+        free = [p for p in PALETTE if p["bar"] not in used]
+        out[i] = free[0] if free else PALETTE[len(out) % len(PALETTE)]
+        used.add(out[i]["bar"])
+    return out
+
+
 def select_courses(canvas: Canvas, cfg: dict, raw: list[dict] | None = None,
                    term_override: str | None = None) -> list[Course]:
     """Filter the fetched courses to one term and build Course objects."""
@@ -1091,8 +1119,9 @@ def select_courses(canvas: Canvas, cfg: dict, raw: list[dict] | None = None,
         raw = [c for c in raw if str(c.get("id")) in included_ids]
 
     instructor_overrides = cfg.get("instructor_overrides", {})
+    palettes = _stable_palettes([int(c["id"]) for c in raw])
     courses = []
-    for i, c in enumerate(raw):
+    for c in raw:
         teachers = c.get("teachers") or []
         instructor = teachers[0].get("display_name") if teachers else ""
         # Allow config to override wrong/multiple-teacher courses
@@ -1103,12 +1132,15 @@ def select_courses(canvas: Canvas, cfg: dict, raw: list[dict] | None = None,
             print(f"  ℹ no Zoom link found anywhere in {c.get('course_code','?').split('.')[0]} "
                   f"(checked nav tab, front page, syllabus, announcements, pages)")
         courses.append(Course(
-            id=f"course{i+1}",
+            # Keyed on Canvas's own id, never on list position. "course2" meant a
+            # different course as soon as one was added or dropped, which moved
+            # her collapsed columns and her "Update Hours" check-offs with it.
+            id=f"c{int(c['id'])}",
             canvas_id=int(c["id"]),
             code=c.get("course_code", "").split(".")[0],  # strip ".2026SU" suffix
             name=clean_course_name(c.get("name", "")),
             instructor=instructor,
-            palette=PALETTE[i % len(PALETTE)],
+            palette=palettes[int(c["id"])],
             canvas_url=f"{canvas.base}/courses/{c['id']}",
             zoom_url=zoom_url,
         ))
@@ -1720,7 +1752,8 @@ def assert_no_regression(items: list[Item], courses: list[Course], cfg: dict) ->
         return None
 
     prev_items = len(prev.get("items") or [])
-    prev_course_list = prev.get("courses") or []
+    # Placeholder cards for unpublished courses are not courses being synced.
+    prev_course_list = [c for c in prev.get("courses") or [] if not c.get("unpublished")]
     prev_courses = len(prev_course_list)
 
     # ── Catastrophic loss → refuse ────────────────────────────────────────
@@ -2088,16 +2121,53 @@ def build_preview_boards(canvas: Canvas, cfg: dict, raw: list[dict],
     return previews
 
 
+def _carried_archive_urls() -> dict[str, str]:
+    """canvas_id -> Drive link already published on the current board.
+
+    build_archive_urls.py adds these after each content capture. Rebuilding the
+    board from Canvas would drop them, so they are carried forward by item id
+    (ids are unique across terms). The page ignores them while the board is
+    live. They matter the day it stops being live: the last semester then opens
+    from Drive without needing Canvas for anything.
+    """
+    try:
+        return {i["canvas_id"]: i["archive_url"]
+                for i in json.loads(DATA_PATH.read_text()).get("items") or []
+                if i.get("archive_url")}
+    except Exception:
+        return {}
+
+
+def stage_previews_for_commit() -> None:
+    """sync.yml commits data.json and archive/ only, so preview boards built in
+    CI were listed in the picker and never published. Staging them here gets
+    them into that same commit without editing the workflow file."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    r = subprocess.run(["git", "add", "-A", "dashboard/upcoming"], cwd=ROOT,
+                       capture_output=True, text=True)
+    if r.returncode:
+        print(f"  ⚠ could not stage dashboard/upcoming: {r.stderr.strip()[:200]}")
+
+
 def write_data(courses: list[Course], items: list[Item], cfg: dict,
                coverage: dict | None = None, rollover: dict | None = None,
-               roster_change: dict | None = None) -> None:
+               roster_change: dict | None = None,
+               unpublished: list[dict] | None = None) -> None:
+    carried = _carried_archive_urls()
+    rows = [asdict(i) for i in items]
+    for row in rows:
+        if row["canvas_id"] in carried:
+            row["archive_url"] = carried[row["canvas_id"]]
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "semester": cfg["semester"],
-        "token_expires": cfg.get("token_expires"),
+        # Measured, not the hand-typed config value: the deployed health check
+        # reads this field and was failing on a date the renewal had passed.
+        "token_expires": TOKEN_EXPIRES_LIVE or cfg.get("token_expires"),
         "token_expires_live": TOKEN_EXPIRES_LIVE,
-        "courses": [course_dict(c) for c in courses],
-        "items": [asdict(i) for i in items],
+        "courses": [course_dict(c) for c in courses] + (unpublished or []),
+        "items": rows,
         "totals": summarize(items),
         "coverage": coverage,
         "other_terms": list(OTHER_TERMS),
@@ -2473,6 +2543,17 @@ def _access_ended(cfg: dict) -> tuple[bool, str]:
         print(f"  ⚠  config access_ends={raw!r} is not an ISO date; using "
               f"{ACCESS_ENDS_DEFAULT}")
         d = datetime.fromisoformat(ACCESS_ENDS_DEFAULT).date()
+    # A summer term moves the end of access by itself. While any semester she is
+    # enrolled in is still running, a refusal from Canvas is a broken token, not
+    # graduation, whatever date is typed in config.
+    try:
+        meta = json.loads(DATA_PATH.read_text()).get("term_meta") or {}
+    except Exception:
+        meta = {}
+    for name, m in meta.items():
+        end = parse_iso((m or {}).get("end_at"))
+        if end and _looks_like_semester(name) and _local_date(end) > d:
+            d, raw = _local_date(end), f"{_local_date(end)} ({name} ends)"
     return datetime.now(LOCAL_TZ).date() >= d, raw
 
 
@@ -2503,8 +2584,8 @@ def announce_frozen(reason: str) -> None:
     print("=" * 72)
     print(f"  reason: {reason}")
     print("  Canvas access has ended. data.json and dashboard/archive/ are left")
-    print("  exactly as they are; their links point at Google Drive, which")
-    print("  outlives Canvas.")
+    print("  exactly as they are. Everything captured to Google Drive opens from")
+    print("  there.")
     print("\n  Exiting 0 ON PURPOSE. A non-zero exit here would make GitHub email")
     print("  a failure notice every week for a board that is working correctly.")
     print("  To resume (e.g. Naropa restores access): sync.py --unfreeze")
@@ -2526,6 +2607,14 @@ def mark_board_frozen(frozen: bool, reason: str = "") -> None:
         payload["frozen"] = True
         payload["frozen_at"] = datetime.now(timezone.utc).isoformat()
         payload["frozen_reason"] = reason
+        # A finished board is title and link only, like every archived one.
+        payload["items"] = [strip_archived_content(i) for i in payload.get("items") or []]
+        left = [i for i in payload["items"]
+                if "instructure.com" in (i.get("link") or "") and not i.get("archive_url")]
+        if left:
+            print(f"  ⚠  {len(left)} item(s) have no Drive copy and will stop opening:")
+            for i in left[:10]:
+                print(f"       {i.get('title')}")
     else:
         for k in ("frozen", "frozen_at", "frozen_reason"):
             payload.pop(k, None)
@@ -2655,32 +2744,59 @@ def main() -> int:
     rollover_info: dict | None = None
     if cfg.get("auto_rollover", True) and not forced_term:
         threshold = int(cfg.get("rollover_min_items", 15))
+        thin: list[tuple[str, dict, int]] = []
+        chosen: tuple[str, dict, int] | None = None
         for cand_name, cand_semester in pick_active_term(cfg):
             if cand_name == configured_term:
                 continue
             print(f'\n→ Candidate new term detected: "{cand_name}"')
             cand_courses = select_courses(canvas, cfg, raw=raw_courses, term_override=cand_name)
-            cand_items = build_items(canvas, cand_courses, {**cfg, "semester": cand_semester})
-            if len(cand_items) >= threshold:
-                print(f"  ✓ {cand_name}: {len(cand_courses)} course(s), {len(cand_items)} items "
-                      f"— content is live, rolling over")
-                rollover_info = {
-                    "from": cfg.get("semester", {}).get("name"),
-                    "to": cand_semester["name"],
-                    "at": datetime.now(timezone.utc).isoformat(),
-                }
-                archive_current_semester(cfg)
-                cfg = {**cfg, "semester": cand_semester}
-                configured_term = cand_name
+            n = len(build_items(canvas, cand_courses, {**cfg, "semester": cand_semester}))
+            if n >= threshold:
+                chosen = (cand_name, cand_semester, n)
                 break
-            print(f"  ⏸ {cand_name}: only {len(cand_items)} item(s) so far "
+            print(f"  ⏸ {cand_name}: only {n} item(s) so far "
                   f"(need {threshold}) — professors haven't published content yet. "
                   f"Trying the next candidate.")
+            if n:
+                thin.append((cand_name, cand_semester, n))
+        if not chosen:
+            # A continuing internship over the summer may be one course with a
+            # dozen items and never reach the threshold. Once the current term
+            # is over AND the thin one has started, it is simply her term. The
+            # winter "Mini" stays excluded: a one-course intersession must not
+            # take the board from the semester either side of it.
+            now = datetime.now(timezone.utc)
+            cur_end = parse_iso((TERM_META.get(configured_term) or {}).get("end_at"))
+            if cur_end and now >= cur_end:
+                for name, sem, n in thin:
+                    start = parse_iso((TERM_META.get(name) or {}).get("start_at"))
+                    if start and start <= now and "mini" not in name.lower():
+                        chosen = (name, sem, n)
+                        break
+        if chosen:
+            cand_name, cand_semester, n = chosen
+            print(f"  ✓ {cand_name}: {n} items — rolling over")
+            rollover_info = {
+                "from": cfg.get("semester", {}).get("name"),
+                "to": cand_semester["name"],
+                "at": datetime.now(timezone.utc).isoformat(),
+            }
+            archive_current_semester(cfg)
+            cfg = {**cfg, "semester": cand_semester}
+            configured_term = cand_name
         else:
             print(f'     Staying on "{configured_term}". Will re-check next sync.')
 
     courses = select_courses(canvas, cfg, raw=raw_courses, term_override=configured_term)
     if not courses:
+        # Access can also end quietly: Canvas still answers but lists nothing.
+        ended, when = _access_ended(cfg)
+        if ended:
+            why = f"Canvas lists no courses for {configured_term} after access_ends={when}"
+            announce_frozen(why)
+            mark_board_frozen(True, why)
+            return 0
         # Show the term names Canvas ACTUALLY returns. At semester rollover this
         # is the one fact needed to fix config.json; guessing at it is how you
         # get another week of failed syncs.
@@ -2730,7 +2846,17 @@ def main() -> int:
     if not forced_term:
         build_preview_boards(canvas, cfg, raw_courses, configured_term)
 
-    write_data(courses, all_items, cfg, coverage, rollover_info, roster_change)
+    stage_previews_for_commit()
+
+    # Enrolled but not yet opened by the instructor. Preview boards already
+    # showed these; the live board dropped them, so a course simply vanished
+    # from view the day its term became current.
+    pending = unpublished_courses_for_term(
+        canvas, configured_term, {str(c.canvas_id) for c in courses})
+    for c in pending:
+        print(f"  ▸ enrolled, not published yet: {c['code']}")
+
+    write_data(courses, all_items, cfg, coverage, rollover_info, roster_change, pending)
     return 0
 
 
@@ -2927,9 +3053,8 @@ def archive_current_semester(cfg: dict) -> None:
     # this window closes for good.
     print(f"\n  {'=' * 68}")
     print(f"  ⚠ ACTION REQUIRED — '{name}' is retired. Capture its CONTENT now:")
-    print(f"      cd ~/Documents/Naropa Archive")
-    print(f"      python3 archive.py --term \"{(prev.get('semester') or {}).get('canvas_term_name') or name}\"")
-    print(f"      python3 upload_drive.py")
+    print(f"      cd ~/'Naropa Archive'")
+    print(f"      python3 capture_term.py \"{(prev.get('semester') or {}).get('canvas_term_name') or name}\"")
     print(f"    Board links for this semester point at Canvas. Canvas access ends")
     print(f"    after graduation; the Drive copy is what survives.")
     print(f"  {'=' * 68}\n")
@@ -2951,7 +3076,7 @@ def generate_synthetic_items(courses: list[Course], cfg: dict) -> list[Item]:
 
     Currently: one 'Update Hours in Supervision Assist' item per week for each
     course whose name contains 'Practicum' or 'Internship'. Stable canvas_id
-    (`synthetic:supervision_assist:{course.id}:wk{n}`) so check-offs persist
+    (`synthetic:supervision_assist:{canvas course id}:wk{n}`) so check-offs persist
     across syncs."""
     semester = cfg["semester"]
     semester_start = parse_iso(semester["start_date"]) or datetime.now(timezone.utc)
@@ -2976,7 +3101,7 @@ def generate_synthetic_items(courses: list[Course], cfg: dict) -> list[Item]:
                 due_date=due.isoformat(),
                 link=SUPERVISION_ASSIST_URL,
                 points=None,
-                canvas_id=f"synthetic:supervision_assist:{course.id}:wk{wk}",
+                canvas_id=f"synthetic:supervision_assist:{course.canvas_id}:wk{wk}",
                 source="synthetic",
             ))
         print(f"  ↳ {course.code}: added {total_weeks} weekly 'Supervision Assist' to-dos")

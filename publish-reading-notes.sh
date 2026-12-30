@@ -15,7 +15,7 @@
 #
 set -euo pipefail
 
-SRC="${1:-$HOME/Documents/Naropa Archive/dashboard-reading-notes.json}"
+SRC="${1:-$HOME/Naropa Archive/dashboard-reading-notes.json}"
 DEST_DIR="$(cd "$(dirname "$0")" && pwd)/dashboard"
 DEST="$DEST_DIR/reading-notes.json"
 

@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-29T21:12:00.424627+00:00",
+  "generated_at": "2026-12-30T16:36:21.233618+00:00",
   "semester": {
     "name": "Spring 2027",
     "start_date": "2027-01-11",
     "weeks": 17,
     "canvas_term_name": "Spring 2027 Semester"
   },
-  "token_expires": "2026-12-11",
+  "token_expires": "2027-01-25",
   "token_expires_live": "2027-01-25",
   "courses": [
     {
-      "id": "course1",
+      "id": "c10036",
       "canvas_id": 10036,
       "code": "CMHC 530E",
       "name": "Companion Course 7: Preparing for Licensure",
@@ -22,7 +22,19 @@
       "zoom_url": ""
     },
     {
-      "id": "course2",
+      "id": "c9885",
+      "canvas_id": 9885,
+      "code": "CMHC-609E-LA",
+      "name": "Research & Prog Evaluation",
+      "instructor": "Clarissa Cigrand",
+      "color_bar": "#4F8045",
+      "color_tag_bg": "#DCE9D5",
+      "color_tag_fg": "#345A2E",
+      "canvas_url": "https://naropa.instructure.com/courses/9885",
+      "zoom_url": ""
+    },
+    {
+      "id": "c9850",
       "canvas_id": 9850,
       "code": "CMHC-624E-LC",
       "name": "Internship II",
@@ -32,12 +44,25 @@
       "color_tag_fg": "#0F5763",
       "canvas_url": "https://naropa.instructure.com/courses/9850",
       "zoom_url": ""
+    },
+    {
+      "id": "unpub-9897",
+      "canvas_id": "9897",
+      "code": "CMHC-617E-LA",
+      "name": "Capstone I & II",
+      "instructor": "",
+      "color_bar": "#9aa4b2",
+      "color_tag_bg": "#eef1f5",
+      "color_tag_fg": "#5b6672",
+      "canvas_url": "",
+      "zoom_url": "",
+      "unpublished": true
     }
   ],
   "items": [
     {
       "week": 1,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Supervision Assist Item - Site Confirmation Items",
       "detail": "",
@@ -50,11 +75,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1hi8FwpqogVqmpTzycPuCSnKTu2dTd_CB/view"
     },
     {
       "week": 1,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -62,7 +88,7 @@
       "due_date": "2027-01-17T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk1",
+      "canvas_id": "synthetic:supervision_assist:9850:wk1",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -71,7 +97,7 @@
     },
     {
       "week": 1,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "assignment",
       "title": "Sign-Ups for Panel Presenting to Naropa Students in Semesters 1, 2, and 3",
       "detail": "text entry",
@@ -84,11 +110,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": true,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1y20MTnlQqm08b-n28HkuONoUiWNkvWG1/view"
     },
     {
       "week": 1,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "assignment",
       "title": "State you are Planning to Apply for Licensure in",
       "detail": "100 pts · text entry",
@@ -101,11 +128,30 @@
       "is_overview": false,
       "summary": "",
       "submitted": true,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1HaGwy6tK1XUrzQGsypo3XzKbIDGQChDT/view"
     },
     {
       "week": 1,
-      "courseId": "course1",
+      "courseId": "c9885",
+      "type": "assignment",
+      "title": "Literature Review: What Does the Research Tell Us?",
+      "detail": "100 pts · text entry, file upload",
+      "due": "Sun",
+      "due_date": "2027-01-18T06:59:59+00:00",
+      "link": "https://naropa.instructure.com/courses/9885/assignments/126467",
+      "points": 100.0,
+      "canvas_id": "assignment:126467",
+      "source": "assignment",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/119vzIl7UK_sBo5jan8B59piVHL33g5ho/view"
+    },
+    {
+      "week": 1,
+      "courseId": "c10036",
       "type": "reading",
       "title": "Advisor Contact Information",
       "detail": "",
@@ -118,11 +164,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:advisor-contact-information"
+      "canvas_target": "page:10036:advisor-contact-information",
+      "archive_url": "https://drive.google.com/file/d/1zYge8uLzMv06zm531nEnryk2qGAbms9d/view"
     },
     {
       "week": 1,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Module 1 Content: Course Introduction and Sign up for Live Zoom Meetings — link (naropauniversityscheduler.as.me)",
       "detail": "from: Module 1 Content: Course Introduction and Sign up for Live Zoom Meetings",
@@ -139,7 +186,7 @@
     },
     {
       "week": 2,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "assignment",
       "title": "CME Form-COLORADO Applicants Only",
       "detail": "100 pts · text entry, file upload",
@@ -152,11 +199,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": true,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1br9LNSu2KrJ3J8vmGIloYDL_WEGkGxxK/view"
     },
     {
       "week": 2,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -164,7 +212,7 @@
       "due_date": "2027-01-24T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk2",
+      "canvas_id": "synthetic:supervision_assist:9850:wk2",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -173,7 +221,25 @@
     },
     {
       "week": 2,
-      "courseId": "course1",
+      "courseId": "c9885",
+      "type": "assignment",
+      "title": "Ethical Issues in Research",
+      "detail": "100 pts · text entry, file upload",
+      "due": "Sun",
+      "due_date": "2027-01-25T06:59:59+00:00",
+      "link": "https://naropa.instructure.com/courses/9885/assignments/126466",
+      "points": 100.0,
+      "canvas_id": "assignment:126466",
+      "source": "assignment",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1qix0GD_0LM_roeS0vXIzg8HSOm8UjRh6/view"
+    },
+    {
+      "week": 2,
+      "courseId": "c10036",
       "type": "reading",
       "title": "CME Form",
       "detail": "from: Module 2 Content: Transition to Practice & Application Preparation",
@@ -186,11 +252,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation"
+      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation",
+      "archive_url": "https://drive.google.com/file/d/1LkrwfnGCVMNsGbr4PSKyypVOP2_Q7h4t/view"
     },
     {
       "week": 2,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Guide to Colorado Licensure Workshop",
       "detail": "from: Module 2 Content: Transition to Practice & Application Preparation",
@@ -203,11 +270,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation"
+      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation",
+      "archive_url": "https://drive.google.com/file/d/17ievbpjyNEdoBWxG1Bb6TL56WsWM5t9C/view"
     },
     {
       "week": 2,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Licensure Form & Hours Audit Checklist Quiz",
       "detail": "from: Module 2 Content: Transition to Practice & Application Preparation",
@@ -220,11 +288,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation"
+      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation",
+      "archive_url": "https://drive.google.com/file/d/17ievbpjyNEdoBWxG1Bb6TL56WsWM5t9C/view"
     },
     {
       "week": 2,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Module 2 Content: Transition to Practice & Application Preparation — link (naropa.instructure.com)",
       "detail": "from: Module 2 Content: Transition to Practice & Application Preparation",
@@ -237,11 +306,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation"
+      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation",
+      "archive_url": "https://drive.google.com/file/d/1G_-0nofBxnrkn4GNh3Qf4jwMxb3Z5ACn/view"
     },
     {
       "week": 2,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Nationwide Licensure Workshop",
       "detail": "from: Module 2 Content: Transition to Practice & Application Preparation",
@@ -254,11 +324,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation"
+      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation",
+      "archive_url": "https://drive.google.com/file/d/17ievbpjyNEdoBWxG1Bb6TL56WsWM5t9C/view"
     },
     {
       "week": 2,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "state exam requirements",
       "detail": "from: Module 2 Content: Transition to Practice & Application Preparation",
@@ -271,11 +342,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation"
+      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation",
+      "archive_url": "https://drive.google.com/file/d/1XIzbZZgfvqJRpzK7r5RD3gwgHAAFGrI5/view"
     },
     {
       "week": 2,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "State Portal Account Creation",
       "detail": "from: Module 2 Content: Transition to Practice & Application Preparation",
@@ -288,11 +360,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation"
+      "canvas_target": "page:10036:module-2-content-transition-to-practice-and-application-preparation",
+      "archive_url": "https://drive.google.com/file/d/1G_-0nofBxnrkn4GNh3Qf4jwMxb3Z5ACn/view"
     },
     {
       "week": 3,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -300,7 +373,7 @@
       "due_date": "2027-01-31T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk3",
+      "canvas_id": "synthetic:supervision_assist:9850:wk3",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -309,7 +382,7 @@
     },
     {
       "week": 3,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "assignment",
       "title": "Licensure Forms and Audit Checklist",
       "detail": "100 pts · file upload",
@@ -322,11 +395,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1gxW6dQixCIttTyoYvFkGbkp9k7Zh0E4P/view"
     },
     {
       "week": 3,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "assignment",
       "title": "State Portal Account Creation",
       "detail": "100 pts · text entry, file upload",
@@ -339,11 +413,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": true,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1G_-0nofBxnrkn4GNh3Qf4jwMxb3Z5ACn/view"
     },
     {
       "week": 4,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Biopsychosocial Assessment and Treatment Planning Project (CMHC 4 KPI)",
       "detail": "100 pts · file upload",
@@ -356,11 +431,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1asPsroNx7nUrdW5h8qCNzAJDgNPRezeU/view"
     },
     {
       "week": 4,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -368,7 +444,7 @@
       "due_date": "2027-02-07T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk4",
+      "canvas_id": "synthetic:supervision_assist:9850:wk4",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -377,7 +453,7 @@
     },
     {
       "week": 4,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Credentialing",
       "detail": "from: Module 4 Content: How long do I have Naropa Email? Supervision Assist? Zoom? Access to Canvas?",
@@ -394,7 +470,7 @@
     },
     {
       "week": 4,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Module 4 Learning Pathway",
       "detail": "",
@@ -407,11 +483,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-4-learning-pathway"
+      "canvas_target": "page:10036:module-4-learning-pathway",
+      "archive_url": "https://drive.google.com/file/d/1_BgxlNzY12_J-4TXQwSzL8lVXlGSVoKd/view"
     },
     {
       "week": 4,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "You can reference the Naropa Univeristy Email Policy here",
       "detail": "from: Module 4 Content: How long do I have Naropa Email? Supervision Assist? Zoom? Access to Canvas?",
@@ -428,7 +505,7 @@
     },
     {
       "week": 4,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "You can reference Zoom Set-up and Basics here",
       "detail": "from: Module 4 Content: How long do I have Naropa Email? Supervision Assist? Zoom? Access to Canvas?",
@@ -445,7 +522,7 @@
     },
     {
       "week": 5,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -453,7 +530,7 @@
       "due_date": "2027-02-14T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk5",
+      "canvas_id": "synthetic:supervision_assist:9850:wk5",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -462,7 +539,43 @@
     },
     {
       "week": 5,
-      "courseId": "course1",
+      "courseId": "c9885",
+      "type": "discussion",
+      "title": "Class 5 Article Discussion",
+      "detail": "100 pts · discussion",
+      "due": "Sun",
+      "due_date": "2027-02-15T06:59:59+00:00",
+      "link": "https://naropa.instructure.com/courses/9885/assignments/126464",
+      "points": 100.0,
+      "canvas_id": "assignment:126464",
+      "source": "assignment",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1DNMDgwcWXfFSUTn8oz_HPHtyjUdUdN09/view"
+    },
+    {
+      "week": 5,
+      "courseId": "c9885",
+      "type": "discussion",
+      "title": "Class 6 Article Discussion",
+      "detail": "100 pts · discussion",
+      "due": "Sun",
+      "due_date": "2027-02-15T06:59:59+00:00",
+      "link": "https://naropa.instructure.com/courses/9885/assignments/126463",
+      "points": 100.0,
+      "canvas_id": "assignment:126463",
+      "source": "assignment",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1TIX0Uklx6WEwJIR3ebmtUPhS4tDCk1_R/view"
+    },
+    {
+      "week": 5,
+      "courseId": "c10036",
       "type": "reading",
       "title": "Module 5 Learning Pathway",
       "detail": "",
@@ -475,11 +588,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-5-learning-pathway"
+      "canvas_target": "page:10036:module-5-learning-pathway",
+      "archive_url": "https://drive.google.com/file/d/1MephJdH41OiKoggHD1rUxNwinLuYEp2W/view"
     },
     {
       "week": 5,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "The Alumnx Newsletter page is here!",
       "detail": "from: Module 5 Content: Alumnx Information and Resources",
@@ -496,7 +610,7 @@
     },
     {
       "week": 5,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "The link to the Alumnx Relations page is here!",
       "detail": "from: Module 5 Content: Alumnx Information and Resources",
@@ -513,7 +627,7 @@
     },
     {
       "week": 5,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "The Naropa in Your Neighborhood page is here!",
       "detail": "from: Module 5 Content: Alumnx Information and Resources",
@@ -530,7 +644,7 @@
     },
     {
       "week": 6,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -538,7 +652,7 @@
       "due_date": "2027-02-21T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk6",
+      "canvas_id": "synthetic:supervision_assist:9850:wk6",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -547,7 +661,7 @@
     },
     {
       "week": 6,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Upload your Internship Site Confirmation Form Here",
       "detail": "from: Module 6 Content: Wrapping up Internship and Checking your own Degree Audit",
@@ -560,11 +674,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-6-content-wrapping-up-internship-and-checking-your-own-degree-audit"
+      "canvas_target": "page:10036:module-6-content-wrapping-up-internship-and-checking-your-own-degree-audit",
+      "archive_url": "https://drive.google.com/file/d/1o3uixa_tyGHA8r0iqgN0aDuJupG96wcF/view"
     },
     {
       "week": 6,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Upload your Practicum Final Hours Form Here",
       "detail": "from: Module 6 Content: Wrapping up Internship and Checking your own Degree Audit",
@@ -577,11 +692,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-6-content-wrapping-up-internship-and-checking-your-own-degree-audit"
+      "canvas_target": "page:10036:module-6-content-wrapping-up-internship-and-checking-your-own-degree-audit",
+      "archive_url": "https://drive.google.com/file/d/18Wa4JSlHVwbuGjDSSNkQHIiSOQytNUCz/view"
     },
     {
       "week": 6,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Upload your Practicum Site Confirmation Form Here",
       "detail": "from: Module 6 Content: Wrapping up Internship and Checking your own Degree Audit",
@@ -594,11 +710,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-6-content-wrapping-up-internship-and-checking-your-own-degree-audit"
+      "canvas_target": "page:10036:module-6-content-wrapping-up-internship-and-checking-your-own-degree-audit",
+      "archive_url": "https://drive.google.com/file/d/1YcGEpZT2cMLU1TKSuhdVMGvmF3P07kxg/view"
     },
     {
       "week": 6,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "You can RSVP for the meeting with Brooke here",
       "detail": "from: Module 6 Learning Pathway",
@@ -611,11 +728,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-6-learning-pathway-2"
+      "canvas_target": "page:10036:module-6-learning-pathway-2",
+      "archive_url": "https://drive.google.com/file/d/139N1ITnBKVFGQ-dXCLUhkUHttKjd5yWU/view"
     },
     {
       "week": 7,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -623,7 +741,7 @@
       "due_date": "2027-02-28T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk7",
+      "canvas_id": "synthetic:supervision_assist:9850:wk7",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -632,7 +750,25 @@
     },
     {
       "week": 7,
-      "courseId": "course1",
+      "courseId": "c9885",
+      "type": "assignment",
+      "title": "Class 7 Article Personal Reflection",
+      "detail": "100 pts · text entry, file upload",
+      "due": "Sun",
+      "due_date": "2027-03-01T06:59:59+00:00",
+      "link": "https://naropa.instructure.com/courses/9885/assignments/126465",
+      "points": 100.0,
+      "canvas_id": "assignment:126465",
+      "source": "assignment",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1kUACT4D_6tMYI3vLA15ZK1ct2mR_Dt6D/view"
+    },
+    {
+      "week": 7,
+      "courseId": "c10036",
       "type": "reading",
       "title": "Academic Calendar (26-27).pdf",
       "detail": "from: Module 7 Content: Degree Conferral, Graduation Sharepoint Page and Ordering Transcripts",
@@ -645,11 +781,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-7-content-degree-conferral-graduation-sharepoint-page-and-ordering-transcripts"
+      "canvas_target": "page:10036:module-7-content-degree-conferral-graduation-sharepoint-page-and-ordering-transcripts",
+      "archive_url": "https://drive.google.com/file/d/1fpp18bLjOKmPNKQ8lPzZcr_ELbEGFWaR/view"
     },
     {
       "week": 7,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Graduation",
       "detail": "from: Module 7 Content: Degree Conferral, Graduation Sharepoint Page and Ordering Transcripts",
@@ -666,7 +803,7 @@
     },
     {
       "week": 7,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Module 7 Learning Pathway",
       "detail": "",
@@ -679,11 +816,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-7-learning-pathway-2"
+      "canvas_target": "page:10036:module-7-learning-pathway-2",
+      "archive_url": "https://drive.google.com/file/d/1MSApzUAPJqO37rlapYaKswA81Jt1Ya7b/view"
     },
     {
       "week": 7,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Transcripts and Verifications",
       "detail": "from: Module 7 Content: Degree Conferral, Graduation Sharepoint Page and Ordering Transcripts",
@@ -700,7 +838,7 @@
     },
     {
       "week": 7,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "You can RSVP for this meeting by booking here",
       "detail": "from: Module 7 Content: Degree Conferral, Graduation Sharepoint Page and Ordering Transcripts",
@@ -713,11 +851,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-7-content-degree-conferral-graduation-sharepoint-page-and-ordering-transcripts"
+      "canvas_target": "page:10036:module-7-content-degree-conferral-graduation-sharepoint-page-and-ordering-transcripts",
+      "archive_url": "https://drive.google.com/file/d/139N1ITnBKVFGQ-dXCLUhkUHttKjd5yWU/view"
     },
     {
       "week": 8,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -725,7 +864,7 @@
       "due_date": "2027-03-07T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk8",
+      "canvas_id": "synthetic:supervision_assist:9850:wk8",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -734,7 +873,43 @@
     },
     {
       "week": 8,
-      "courseId": "course1",
+      "courseId": "c9885",
+      "type": "assignment",
+      "title": "Qualitative Inquiry Transcript",
+      "detail": "100 pts · file upload",
+      "due": "Sun",
+      "due_date": "2027-03-08T06:59:59+00:00",
+      "link": "https://naropa.instructure.com/courses/9885/assignments/126469",
+      "points": 100.0,
+      "canvas_id": "assignment:126469",
+      "source": "assignment",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/136pZN1V_QianQ1u6V1sCIXpixnxX_gkZ/view"
+    },
+    {
+      "week": 8,
+      "courseId": "c9885",
+      "type": "assignment",
+      "title": "Qualitative Inquiry Write Up",
+      "detail": "100 pts · file upload",
+      "due": "Sun",
+      "due_date": "2027-03-08T06:59:59+00:00",
+      "link": "https://naropa.instructure.com/courses/9885/assignments/126470",
+      "points": 100.0,
+      "canvas_id": "assignment:126470",
+      "source": "assignment",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1BVyL3T6T6Aa46uZogOUZMMTJ9FBFzVs6/view"
+    },
+    {
+      "week": 8,
+      "courseId": "c10036",
       "type": "reading",
       "title": "Module 8 Content: Sign Up Link for Optional Meeting with Sara White and Brooke Rice + Video Upload After Meeting — link (naropauniversityscheduler.as.me)",
       "detail": "from: Module 8 Content: Sign Up Link for Optional Meeting with Sara White and Brooke Rice + Video Upload After Meeting",
@@ -751,7 +926,7 @@
     },
     {
       "week": 9,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -759,7 +934,7 @@
       "due_date": "2027-03-14T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk9",
+      "canvas_id": "synthetic:supervision_assist:9850:wk9",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -768,7 +943,7 @@
     },
     {
       "week": 9,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Graduation Licensure Plans & Exit Survey/Quiz",
       "detail": "from: Module 9 Content: Wrapping Up! Exit Surveys, Final Form Submissions and Setup for Post-Graduation in Supervision Assist",
@@ -781,11 +956,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-9-content-wrapping-up-exit-surveys-final-form-submissions-and-setup-for-post-graduation-in-supervision-assist"
+      "canvas_target": "page:10036:module-9-content-wrapping-up-exit-surveys-final-form-submissions-and-setup-for-post-graduation-in-supervision-assist",
+      "archive_url": "https://drive.google.com/file/d/1uI5ujVMEj4jZ_5u2NqH1vjkjEwzUszY3/view"
     },
     {
       "week": 9,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "This is a form upload here",
       "detail": "from: Module 9 Content: Wrapping Up! Exit Surveys, Final Form Submissions and Setup for Post-Graduation in Supervision Assist",
@@ -798,11 +974,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:module-9-content-wrapping-up-exit-surveys-final-form-submissions-and-setup-for-post-graduation-in-supervision-assist"
+      "canvas_target": "page:10036:module-9-content-wrapping-up-exit-surveys-final-form-submissions-and-setup-for-post-graduation-in-supervision-assist",
+      "archive_url": "https://drive.google.com/file/d/1YcGEpZT2cMLU1TKSuhdVMGvmF3P07kxg/view"
     },
     {
       "week": 10,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Meeting with Faculty and Site Supervisor to review goals & ACMHCC(triad meeting)",
       "detail": "",
@@ -815,11 +992,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/16ByQzLztMSd2CCJwJ_EXga3X33oIEcur/view"
     },
     {
       "week": 10,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Supervision Assist Item - Mid Semester (ACMHCC) Evaluation Forms ",
       "detail": "",
@@ -832,11 +1010,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1nGuZZQ9rAByzUEN4oq3S97ToygXMUMsx/view"
     },
     {
       "week": 10,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -844,7 +1023,7 @@
       "due_date": "2027-03-21T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk10",
+      "canvas_id": "synthetic:supervision_assist:9850:wk10",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -853,7 +1032,7 @@
     },
     {
       "week": 10,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "assignment",
       "title": "Internship Site Confirmation Form Submission",
       "detail": "100 pts · file upload",
@@ -866,11 +1045,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": true,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1o3uixa_tyGHA8r0iqgN0aDuJupG96wcF/view"
     },
     {
       "week": 10,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "exam",
       "title": "Practicum Final Hours Form Submission",
       "detail": "100 pts · file upload",
@@ -883,11 +1063,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/18Wa4JSlHVwbuGjDSSNkQHIiSOQytNUCz/view"
     },
     {
       "week": 10,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "assignment",
       "title": "Practicum Site Confirmation Form Submission",
       "detail": "100 pts · file upload",
@@ -900,11 +1081,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": true,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1YcGEpZT2cMLU1TKSuhdVMGvmF3P07kxg/view"
     },
     {
       "week": 11,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -912,7 +1094,7 @@
       "due_date": "2027-03-28T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk11",
+      "canvas_id": "synthetic:supervision_assist:9850:wk11",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -921,7 +1103,7 @@
     },
     {
       "week": 12,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "paper",
       "title": "Ethical Dilemma Paper (A10 KPI)",
       "detail": "100 pts · file upload",
@@ -934,11 +1116,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1nMJFlFXcAjEzzcPFDpRVmgTE_lizz6K5/view"
     },
     {
       "week": 12,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -946,7 +1129,7 @@
       "due_date": "2027-04-04T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk12",
+      "canvas_id": "synthetic:supervision_assist:9850:wk12",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -955,7 +1138,7 @@
     },
     {
       "week": 13,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -963,7 +1146,7 @@
       "due_date": "2027-04-11T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk13",
+      "canvas_id": "synthetic:supervision_assist:9850:wk13",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -972,7 +1155,7 @@
     },
     {
       "week": 14,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -980,7 +1163,7 @@
       "due_date": "2027-04-18T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk14",
+      "canvas_id": "synthetic:supervision_assist:9850:wk14",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -989,7 +1172,7 @@
     },
     {
       "week": 15,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -997,7 +1180,7 @@
       "due_date": "2027-04-25T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk15",
+      "canvas_id": "synthetic:supervision_assist:9850:wk15",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -1006,7 +1189,7 @@
     },
     {
       "week": 16,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -1014,7 +1197,7 @@
       "due_date": "2027-05-02T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk16",
+      "canvas_id": "synthetic:supervision_assist:9850:wk16",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -1022,8 +1205,26 @@
       "canvas_target": ""
     },
     {
+      "week": 16,
+      "courseId": "c9885",
+      "type": "assignment",
+      "title": "Needs Assessment Presentation (H8 KPI)",
+      "detail": "100 pts · file upload",
+      "due": "Sun",
+      "due_date": "2027-05-03T05:59:59+00:00",
+      "link": "https://naropa.instructure.com/courses/9885/assignments/126468",
+      "points": 100.0,
+      "canvas_id": "assignment:126468",
+      "source": "assignment",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1RMxajmlMvOkpjf0dvfGZMoYjRid5N-m_/view"
+    },
+    {
       "week": 17,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "assignment",
       "title": "Graduation Licensure Plans & Exit Survey/Quiz",
       "detail": "100 pts · external_tool",
@@ -1036,11 +1237,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1uI5ujVMEj4jZ_5u2NqH1vjkjEwzUszY3/view"
     },
     {
       "week": 17,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "exam",
       "title": "Internship Final Hours Form Submission",
       "detail": "100 pts · file upload",
@@ -1053,11 +1255,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1iR4NDM66nK3iYdCFhJT2kB0oSeL-VIl4/view"
     },
     {
       "week": 17,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Case Conceptualization ",
       "detail": "15 pts · file upload",
@@ -1070,11 +1273,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1Ug0obhgfN6bfNjYlKmCX8ZdMWdl7bfnv/view"
     },
     {
       "week": 17,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Final Hours Form & Submitted & Approved in Supervision Assist",
       "detail": "10 pts · text entry",
@@ -1087,11 +1291,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1zvQ3c8aihfYfOLM3WEksddwxvn7hriW7/view"
     },
     {
       "week": 17,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Supervision Assist Item - Audio/Video Session Verification",
       "detail": "file upload",
@@ -1104,11 +1309,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1bdx1bh2ggB8QxSStAAf2Yx8RqkQHKngb/view"
     },
     {
       "week": 17,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Supervision Assist Item - Final (ACMHCC) Evaluation Forms",
       "detail": "",
@@ -1121,11 +1327,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1gWaPdEovsYFCEnNMTbHd1h9OtFJaudTS/view"
     },
     {
       "week": 17,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Supervision Assist Item - In-Service Requirement Verification (due during either Internship 1 or Internship 2)",
       "detail": "file upload",
@@ -1138,11 +1345,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1HtzogTtzVXQ1seIxhacdpjMA70-VwTm8/view"
     },
     {
       "week": 17,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Update Hours in Supervision Assist",
       "detail": "Weekly hours log",
@@ -1150,7 +1358,7 @@
       "due_date": "2027-05-09T23:59:00",
       "link": "https://app.supervisionassist.com/",
       "points": null,
-      "canvas_id": "synthetic:supervision_assist:course2:wk17",
+      "canvas_id": "synthetic:supervision_assist:9850:wk17",
       "source": "synthetic",
       "is_overview": false,
       "summary": "",
@@ -1159,7 +1367,7 @@
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Academic Status Change",
       "detail": "from: Leave of Absence or Withdrawal",
@@ -1176,7 +1384,7 @@
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Audit Form 02.2026.pdf",
       "detail": "from: Auditing",
@@ -1189,11 +1397,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:auditing-2"
+      "canvas_target": "page:10036:auditing-2",
+      "archive_url": "https://drive.google.com/file/d/18sDUztpXQD9jJK4J7_4TWzKVNfvToJKd/view"
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Auditing",
       "detail": "from: Introduction to \"As Needed Forms\"",
@@ -1206,11 +1415,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:introduction-to-as-needed-forms"
+      "canvas_target": "page:10036:introduction-to-as-needed-forms",
+      "archive_url": "https://drive.google.com/file/d/1g9OhYOlYMbbFNgNRzhQheG-QN4JsQOlg/view"
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "CMHC-530E Home Page",
       "detail": "",
@@ -1223,11 +1433,12 @@
       "is_overview": true,
       "summary": "Instructor Information Learning Modules Help & Support Welcome to the companion class for Internship II/Extended Internship. You are in this class because you are working toward…",
       "submitted": false,
-      "canvas_target": "page:10036:cmhc-530e-home-page"
+      "canvas_target": "page:10036:cmhc-530e-home-page",
+      "archive_url": "https://drive.google.com/file/d/1bLg0iUwBBcUqIwKg8nl8MOYLEUb3bN5u/view"
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "discussion",
       "title": "Community Forum",
       "detail": "Ungraded discussion",
@@ -1240,11 +1451,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1yDETTLGJ6eABndCJd_VRnyDO3Si4iY_9/view"
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "assignment",
       "title": "Exception to GRAD Program Policy",
       "detail": "file upload",
@@ -1257,11 +1469,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1YsU3oZw6NaYuNXkenPSF_-CJatyp3Fp2/view"
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Exception to GRAD Program Policy",
       "detail": "",
@@ -1274,11 +1487,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:exception-to-grad-program-policy-2"
+      "canvas_target": "page:10036:exception-to-grad-program-policy-2",
+      "archive_url": "https://drive.google.com/file/d/18AHzwFRu-XRkLkMzeXs-ShL8bGiGr5sJ/view"
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Exceptions to GRAD Program Policy",
       "detail": "from: Introduction to \"As Needed Forms\"",
@@ -1291,11 +1505,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:introduction-to-as-needed-forms"
+      "canvas_target": "page:10036:introduction-to-as-needed-forms",
+      "archive_url": "https://drive.google.com/file/d/18AHzwFRu-XRkLkMzeXs-ShL8bGiGr5sJ/view"
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Incomplete Agreement 8.2025.pdf",
       "detail": "from: Incompletes",
@@ -1308,11 +1523,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:incompletes-2"
+      "canvas_target": "page:10036:incompletes-2",
+      "archive_url": "https://drive.google.com/file/d/1PwlO6SSBWNpY1WiaLpS9R6vt4P0-yy8J/view"
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Incompletes",
       "detail": "from: Introduction to \"As Needed Forms\"",
@@ -1325,11 +1541,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:introduction-to-as-needed-forms"
+      "canvas_target": "page:10036:introduction-to-as-needed-forms",
+      "archive_url": "https://drive.google.com/file/d/10IrfUgMdvDB5g0dgHqEEGdb3StSZ1-sg/view"
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Instructor Information",
       "detail": "",
@@ -1342,11 +1559,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:instructor-information-2-2"
+      "canvas_target": "page:10036:instructor-information-2-2",
+      "archive_url": "https://drive.google.com/file/d/1a1XA2tOIQeCevDDv7NkcDPCjOFi4JbFs/view"
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "LOA/Withdrawal",
       "detail": "from: Introduction to \"As Needed Forms\"",
@@ -1359,11 +1577,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:10036:introduction-to-as-needed-forms"
+      "canvas_target": "page:10036:introduction-to-as-needed-forms",
+      "archive_url": "https://drive.google.com/file/d/18trVXznhhG6XoeBD0K4wOE-QTf4_p26F/view"
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Permalink for Leave of Absence",
       "detail": "from: Leave of Absence or Withdrawal",
@@ -1380,7 +1599,7 @@
     },
     {
       "week": 0,
-      "courseId": "course1",
+      "courseId": "c10036",
       "type": "reading",
       "title": "Permalink for Voluntary Withdrawal",
       "detail": "from: Leave of Absence or Withdrawal",
@@ -1397,7 +1616,7 @@
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "2026-2027-Academic-calendar.pdf",
       "detail": "",
@@ -1410,11 +1629,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "file:9850:1595757"
+      "canvas_target": "file:9850:1595757",
+      "archive_url": "https://drive.google.com/file/d/1n7s7aRc-6MhdNOLV6aSGXa3zeZLgvvQK/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "[Content of the Online Sourcebook goes here.]",
       "detail": "from: Online Sourcebook",
@@ -1427,11 +1647,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9850:online-sourcebook"
+      "canvas_target": "page:9850:online-sourcebook",
+      "archive_url": "https://drive.google.com/file/d/1ceCJqcaxMjQz4m7GfFbCdIHwOH52U12A/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "ACA Code of Ethics 2014.pdf",
       "detail": "",
@@ -1444,11 +1665,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "file:9850:1595736"
+      "canvas_target": "file:9850:1595736",
+      "archive_url": "https://drive.google.com/file/d/1NFBKgipTP_aEw_w71ABYpzLE_fES1SU_/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "CHR_Case Conceptualization.pdf",
       "detail": "",
@@ -1461,11 +1683,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "file:9850:1595720"
+      "canvas_target": "file:9850:1595720",
+      "archive_url": "https://drive.google.com/file/d/1O0qfmLVDIWSnjXfenF9URw-FiwRPFQUP/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "CHR_Treatment Planning.pdf",
       "detail": "",
@@ -1478,11 +1701,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "file:9850:1595714"
+      "canvas_target": "file:9850:1595714",
+      "archive_url": "https://drive.google.com/file/d/1ODYnq6h1PliTGroCRBfjUl7YWGO_uSSg/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "discussion",
       "title": "Community Forum",
       "detail": "Ungraded discussion",
@@ -1495,11 +1719,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1NSiYnQzzt2C14L6QvmGtepDxMvRgfix8/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "Group Supervision - Expectations ",
       "detail": "",
@@ -1512,11 +1737,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9850:group-supervision-expectations-2"
+      "canvas_target": "page:9850:group-supervision-expectations-2",
+      "archive_url": "https://drive.google.com/file/d/1sP9sr0_HPyeGGvubI132HZHmANbr9LPM/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "GSC Clinical Placement Manual 25-26 (1).docx",
       "detail": "",
@@ -1529,11 +1755,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "file:9850:1595808"
+      "canvas_target": "file:9850:1595808",
+      "archive_url": "https://docs.google.com/document/d/1UzT-MnylUF0aOxFS0YjBL6S81M9GfUEz/edit"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "Help and Support",
       "detail": "",
@@ -1546,11 +1773,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9850:help-and-support"
+      "canvas_target": "page:9850:help-and-support",
+      "archive_url": "https://drive.google.com/file/d/1rvCSZ178v2JZ-2-mu8zz7WOv8fs0oyBe/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "Home Page",
       "detail": "",
@@ -1563,11 +1791,12 @@
       "is_overview": true,
       "summary": "Instructor Information Learning Modules Online Sourcebook Community Forum Replace with a Welcome Video. Provide a welcome video above, and a welcome message here that invites…",
       "submitted": false,
-      "canvas_target": "page:9850:home-page"
+      "canvas_target": "page:9850:home-page",
+      "archive_url": "https://drive.google.com/file/d/1CSFtFV0BNMR9JuloxCWtTdn9jyHvuIeI/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "Instructor Information",
       "detail": "",
@@ -1580,11 +1809,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9850:instructor-information"
+      "canvas_target": "page:9850:instructor-information",
+      "archive_url": "https://drive.google.com/file/d/1NSPuZswGGTjd732qklPlSwBgIBvyKcIM/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "Leibert_Counseling Outcomes.pdf",
       "detail": "",
@@ -1597,11 +1827,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "file:9850:1595675"
+      "canvas_target": "file:9850:1595675",
+      "archive_url": "https://drive.google.com/file/d/1F0OAhGSsvw_cqcom8NFgM8rGqm7G-tVX/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "Links to Audio Files for Reading Materials — link (us-west-2.protection.sophos.com)",
       "detail": "from: Links to Audio Files for Reading Materials",
@@ -1618,7 +1849,7 @@
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "Madhavilatha_ What makes the counselor effective.pdf",
       "detail": "",
@@ -1631,11 +1862,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "file:9850:1595728"
+      "canvas_target": "file:9850:1595728",
+      "archive_url": "https://drive.google.com/file/d/1qesIA_uGy1-XPWXP6ZYFyG513SIvoSnj/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "Piazza_Client Record Guidelines.pdf",
       "detail": "",
@@ -1648,11 +1880,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "file:9850:1595685"
+      "canvas_target": "file:9850:1595685",
+      "archive_url": "https://drive.google.com/file/d/1C0RSAh1g1QbljwMfCbOVEDxbanMTPmmY/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "Recommended Readings",
       "detail": "from: Online Sourcebook",
@@ -1665,11 +1898,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9850:online-sourcebook"
+      "canvas_target": "page:9850:online-sourcebook",
+      "archive_url": "https://drive.google.com/file/d/1ceCJqcaxMjQz4m7GfFbCdIHwOH52U12A/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "References",
       "detail": "",
@@ -1682,11 +1916,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9850:references"
+      "canvas_target": "page:9850:references",
+      "archive_url": "https://drive.google.com/file/d/1BgyJz7NE_Uu0O4gC6sY6cjWUO0mmXuJX/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "Required Readings",
       "detail": "from: Online Sourcebook",
@@ -1699,11 +1934,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9850:online-sourcebook"
+      "canvas_target": "page:9850:online-sourcebook",
+      "archive_url": "https://drive.google.com/file/d/1ceCJqcaxMjQz4m7GfFbCdIHwOH52U12A/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "assignment",
       "title": "Supervision Assist Item - Initial Internship Goals",
       "detail": "file upload",
@@ -1716,11 +1952,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": ""
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1J02KRrFnxnOhReNjN4aRx5hXolF0ZCqN/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "White_Counseling Objectives and Empowering Clients.pdf",
       "detail": "",
@@ -1733,11 +1970,12 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "file:9850:1595707"
+      "canvas_target": "file:9850:1595707",
+      "archive_url": "https://drive.google.com/file/d/1pgkjJN1235_th2e0Q-SnXGvqlHybfYO0/view"
     },
     {
       "week": 0,
-      "courseId": "course2",
+      "courseId": "c9850",
       "type": "reading",
       "title": "Yeasting_Hope in counseling.pdf",
       "detail": "",
@@ -1750,41 +1988,600 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "file:9850:1595741"
+      "canvas_target": "file:9850:1595741",
+      "archive_url": "https://drive.google.com/file/d/1t_8j-x2JC4fzXv-pT4CJDjx-Du57wAr9/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "(choose one article to read; there will be a reflection journal on your chosen article due this week)",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/modules/items/457808",
+      "points": null,
+      "canvas_id": "page_child:457808:f2b0dc7d",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/16UkOGM_Fq4rzp3DwdD7XkM2kUSbboupv/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "(choose one article to read; there will be a threaded group discussion based on your chosen article this week)",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/modules/items/457808",
+      "points": null,
+      "canvas_id": "page_child:457808:8983e29a",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/16UkOGM_Fq4rzp3DwdD7XkM2kUSbboupv/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "(choose one article to read; there will be no assignment due on this article for this week)",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/modules/items/457808",
+      "points": null,
+      "canvas_id": "page_child:457808:9101ecf5",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/16UkOGM_Fq4rzp3DwdD7XkM2kUSbboupv/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Argento, E., Capler, R., Thomas, G., Lucas, P., & Tupper, K. W.…",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642807?verifier=8479e516-83df-47de-9a68-1ec10ccda238&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:3c04ae94",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/15PQrCtO5GiMbEaBPqsCHrt6zECpPfuTw/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Asakura, K. (2017). Paving pathways through the pain",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642791?verifier=e97c78bf-2340-48fc-bebe-e9a363b1cae5&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:6cf69313",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1lUqIXFtXAp-4rD1tXwXFN2AVE-Sl3OCD/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Athanasiadou, C., & Halewood, A",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642815?verifier=3c93c592-e045-4ae5-a27e-0c55ad1f71f0&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:36d8926e",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1-m3APPFiC3g_rVu9zTRPgJ4FEKkXKU27/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Cartwright, C., Cowie, S., Bavin, L",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642804?verifier=e4ede8b2-8e9b-4f86-bf72-8737516a4f94&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:c9f49013",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1r5m-6pHxcMtuhkH44K568C0Sa2ZQvAgk/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Class 14 Readings",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/modules/items/457808",
+      "points": null,
+      "canvas_id": "page_child:457808:629eb06d",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/16UkOGM_Fq4rzp3DwdD7XkM2kUSbboupv/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Class 5 Readings",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/modules/items/457808",
+      "points": null,
+      "canvas_id": "page_child:457808:d1615a02",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/16UkOGM_Fq4rzp3DwdD7XkM2kUSbboupv/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Class 6 Readings",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/modules/items/457808",
+      "points": null,
+      "canvas_id": "page_child:457808:f5ec4ac4",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/16UkOGM_Fq4rzp3DwdD7XkM2kUSbboupv/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Class 7 Readings",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/modules/items/457808",
+      "points": null,
+      "canvas_id": "page_child:457808:1275041a",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/16UkOGM_Fq4rzp3DwdD7XkM2kUSbboupv/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "discussion",
+      "title": "Community Forum",
+      "detail": "Ungraded discussion",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/discussion_topics/117646",
+      "points": null,
+      "canvas_id": "discussion:117646",
+      "source": "discussion",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "",
+      "archive_url": "https://drive.google.com/file/d/1Hx7b43_fQNIkP43T0VUZMFWdeZF_D65D/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Franco, M. G., Katz, R., & O’Brien, K. M. (2016). Forbidden identities",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642792?verifier=e006871e-984d-4c50-a3ff-c9402e233d19&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:48f4b68c",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1yTeznmI9XLhSi9BYMX36miDduyqvYgBL/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Gibson, D. (2018). A visual conversation with trauma",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642812?verifier=0dfbdee9-d627-47f0-8121-2b84a9ba34fc&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:b354b612",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1ioorE57ipDQdRSU2kyccMnl5dNSPs3ZP/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Home Page",
+      "detail": "",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/modules/items/457806",
+      "points": null,
+      "canvas_id": "module_item:457806",
+      "source": "module_item",
+      "is_overview": true,
+      "summary": "Instructor Information Learning Modules Online Sourcebook Help & Support Welcome to Research Methods and Program Evaluation! I am truly delighted to learn and work with you this…",
+      "submitted": false,
+      "canvas_target": "page:9885:home-page-3",
+      "archive_url": "https://drive.google.com/file/d/1YkaHByA9N6GvWsb4GnozonbWIJ1SWDvC/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Instructor Information",
+      "detail": "",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/modules/items/457807",
+      "points": null,
+      "canvas_id": "module_item:457807",
+      "source": "module_item",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:instructor-information-3",
+      "archive_url": "https://drive.google.com/file/d/1xbSMJdi9WF_sYbRhTech4xMwdJ2UCc0I/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Kamitsis, I., & Simmonds, J. G. (2017). Using resources of nature in…",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642798?verifier=6d3fb3be-e565-4417-b66e-26fb66748cca&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:64b5bae6",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1-nBCsAV_UE4s3fD_tbdcgIaW5zAbWV20/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Knox, S., Catlin, L., Casper, M., & Schlosser, L. Z. (2005).…",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642800?verifier=ef54ef66-c643-45b1-ad89-38b987e04444&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:5318791e",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1_0d0jzfTQYBy9osXOn67mlir6X9cT1-a/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Lancaster, B. L., & Palframan, J. T. (2009). Coping with major life…",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642808?verifier=d2708632-b362-44a9-994d-d0fa74c76fa3&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:24a4f0e6",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1kVwRoz-jDkZsJtJf35XkCFx8_Hv8gvbQ/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Noisy Hawk, L. (2015). Traditional Lakota Concept of Well-Being",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642797?verifier=19eab1a8-5a91-41d3-b14c-f8838df3c3c5&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:4a527b43",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1O1ETm52lJfWT-oTPlzbJ5ObG9xrBzzHo/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Pardo, S. T. (2019). Toward a New Theory of Gender Transcendence",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642814?verifier=829ec971-a407-4783-bef8-eeebb9636e96&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:974b174d",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1uuJ1vHYlkxjKgR0jQlOX_2nP2Parh9tW/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Perez, G., Della Valle, P., Paraghamian, S., Page, R., Ochoa, J.,…",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642795?verifier=14fe941b-4688-4323-bd8e-4ef485612f4f&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:6d7d075f",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1i5mP0okk2i-mQBbQGFhFhZ3qL7X-3j3N/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Potter, M. R., Gaye, F., Rice, T. B., Sigel, A., Swaine, V. K., King,…",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642805?verifier=0bce71c1-0007-44a6-891f-3cca88043ce7&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:6cb9fc6a",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1rfqpb0wvLExDNZB2Bxl4Q0cDx7UAs8OY/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Rabey, D",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642816?verifier=b8c1aa51-b543-4957-a357-226f48eb1235&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:94dea0b2",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1Mq84rrmYcgaKY0B6KkNih4jzckVAPjYJ/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Redfield, A",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642809?verifier=a70166d0-250d-4daa-9935-57b38b9dfe92&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:ad714c3d",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1ijcRo5xmb02bYQe_v8At2bSAIYObavs1/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "References",
+      "detail": "",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/modules/items/457810",
+      "points": null,
+      "canvas_id": "module_item:457810",
+      "source": "module_item",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:references-3",
+      "archive_url": "https://drive.google.com/file/d/1w1geR3aXVaHNQnqUC-Eark9Kqrg8gS94/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Sprott, R",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642811?verifier=ab4bd580-7bc9-449b-8f69-37ef50280e41&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:a0b5c461",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1S-YpmWyJcyw4_2qlUfKZqY_4n1CBdsfp/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Start Here: Introduction and Zoom link for Online Intensive (January 15th )",
+      "detail": "",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/modules/items/457833",
+      "points": null,
+      "canvas_id": "module_item:457833",
+      "source": "module_item",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:start-here-introduction-and-zoom-link-for-online-intensive-january-15th",
+      "archive_url": "https://drive.google.com/file/d/1RQ_Sd4CuZcQthMka4CqXTRPR1oLmbbbY/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Stokke, C., & Rodriguez, M. C. (2021). Spiritual awakening experiences",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642817?verifier=bf3e64f3-b2c6-4978-822e-3d8fc1853a12&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:153ebe0a",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1HyWdvLijYTvXFYAUi4uRv5Bd56c6V7VU/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Swindlehurst, S., Sweet, J., & Hoelterhoff, M. (2024). Room for growth",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642813?verifier=7b74b008-4d04-483a-a4bc-e1bff635cc22&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:e1fb308f",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/1PGYs_WsCnd7tV_yq4WzZXb6UPZTcbdxw/view"
+    },
+    {
+      "week": 0,
+      "courseId": "c9885",
+      "type": "reading",
+      "title": "Wang, K., Ostrove, J. M., Manning III, R. B., Fodero, S., Ash, S. L.,…",
+      "detail": "from: Online Sourcebook",
+      "due": "—",
+      "due_date": null,
+      "link": "https://naropa.instructure.com/courses/9885/files/1642730?verifier=06a25141-f848-4437-90e8-adaad1e4cd5e&wrap=1",
+      "points": null,
+      "canvas_id": "page_child:457808:6094ceaa",
+      "source": "page_child",
+      "is_overview": false,
+      "summary": "",
+      "submitted": false,
+      "canvas_target": "page:9885:online-sourcebook-3",
+      "archive_url": "https://drive.google.com/file/d/123P59MoNlQfzWDfFH8XdGG2aM91uBzRW/view"
     }
   ],
   "totals": {
-    "reading": 60,
+    "reading": 90,
     "video": 0,
-    "discussion": 2,
+    "discussion": 5,
     "paper": 1,
-    "assignment": 36,
+    "assignment": 42,
     "quiz": 0,
     "exam": 2
   },
   "coverage": {
-    "verified_at": "2026-12-29T21:12:00.423298+00:00",
+    "verified_at": "2026-12-30T16:36:21.048928+00:00",
     "assignments": {
-      "total": 22,
-      "captured": 22
+      "total": 30,
+      "captured": 30
     },
     "discussions": {
-      "total": 2,
-      "captured": 2
+      "total": 5,
+      "captured": 5
     },
     "module_items": {
-      "total": 37,
-      "captured": 37
+      "total": 42,
+      "captured": 42
     },
     "unrepresented": [],
     "missing": [],
     "quality": {
       "suspect_total": 2,
-      "suspect_pct": 2.0,
+      "suspect_pct": 1.4,
       "by_reason": {
         "prose fragment": 2
       },
-      "items_checked": 101
+      "items_checked": 140
     }
   },
   "other_terms": [
@@ -1810,7 +2607,7 @@
       "id": "359",
       "start_at": "2027-01-11T07:00:00Z",
       "end_at": "2027-05-08T05:59:59Z",
-      "courses": 2,
+      "courses": 3,
       "enrollment_states": [
         "active",
         "invited_or_pending"
@@ -1881,7 +2678,15 @@
     }
   },
   "rollover": null,
-  "roster_change": null,
+  "roster_change": {
+    "at": "2026-12-30T16:36:21.051460+00:00",
+    "dropped": [],
+    "added": [
+      "CMHC-609E-LA"
+    ],
+    "courses_before": 2,
+    "courses_after": 3
+  },
   "archives": [
     {
       "slug": "fall-2026",
@@ -1892,7 +2697,7 @@
       "items": 263,
       "courses": 5,
       "start_date": "2026-08-24",
-      "content_archive": "pending"
+      "content_archive": "complete"
     },
     {
       "slug": "summer-2026",

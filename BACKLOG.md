@@ -63,7 +63,7 @@ Already covered, do not redo: per-submission `score` (183/210) and `comments`
 Endpoints: `GET /courses?include[]=total_scores` for course grades;
 `GET /courses/:id/students/submissions?include[]=rubric_assessment` per course.
 
-Owner: the archive project (writes into `~/Documents/Naropa Archive`). The
+Owner: the archive project (writes into `~/Naropa Archive`). The
 dashboard session never writes there.
 
 ### Outcome, verified independently by the dashboard session

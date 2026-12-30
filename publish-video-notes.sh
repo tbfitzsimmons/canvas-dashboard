@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Publish lecture-note links from the Naropa Archive to the dashboard.
 #
-# The archive project (~/Documents/Naropa Archive) generates notes and emits a
+# The archive project (~/Naropa Archive) generates notes and emits a
 # map of canvas_id → private Drive URL. It deliberately never writes to this
 # repo — that separation is why a failure there cannot break Jennifer's board.
 # This script is the one sanctioned bridge. Run it whenever new notes exist.
@@ -10,7 +10,7 @@
 #
 set -euo pipefail
 
-SRC="${1:-$HOME/Documents/Naropa Archive/dashboard-video-notes.json}"
+SRC="${1:-$HOME/Naropa Archive/dashboard-video-notes.json}"
 DEST_DIR="$(cd "$(dirname "$0")" && pwd)/dashboard"
 DEST="$DEST_DIR/video-notes.json"
 

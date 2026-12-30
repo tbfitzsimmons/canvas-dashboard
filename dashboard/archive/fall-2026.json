@@ -1409,7 +1409,8 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "file:9492:1558548"
+      "canvas_target": "file:9492:1558548",
+      "archive_url": "https://drive.google.com/file/d/1vJbBQwW_WP7texpbR8YeQ8Do1ycjIJlG/view"
     },
     {
       "week": 6,
@@ -1949,7 +1950,8 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9065:demo-schedule-2"
+      "canvas_target": "page:9065:demo-schedule-2",
+      "archive_url": "https://drive.google.com/file/d/1Cl0C0QQ1MwJG-k8oRlxJRtehMFYyGlbN/view"
     },
     {
       "week": 9,
@@ -1966,7 +1968,8 @@
       "is_overview": true,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9065:overview"
+      "canvas_target": "page:9065:overview",
+      "archive_url": "https://drive.google.com/file/d/1tVWSyzhFpaGZY-bB02WXnijkhTUoSr1b/view"
     },
     {
       "week": 9,
@@ -2000,7 +2003,8 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9065:handouts"
+      "canvas_target": "page:9065:handouts",
+      "archive_url": "https://drive.google.com/file/d/1CZmv-49HuPu0lsHavdmBa3UGss_Ft723/view"
     },
     {
       "week": 10,
@@ -2105,7 +2109,8 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9065:progress-note-cheat-sheet-gestalt-terms"
+      "canvas_target": "page:9065:progress-note-cheat-sheet-gestalt-terms",
+      "archive_url": "https://docs.google.com/document/d/1WJkW4Mtko7YEYOPt1h7ZoKtfkfgJbKsL/edit"
     },
     {
       "week": 10,
@@ -2122,7 +2127,8 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9065:integration"
+      "canvas_target": "page:9065:integration",
+      "archive_url": "https://drive.google.com/file/d/19Wn5PbyPrUXRY0FlncXKkYvHzPJSOEqH/view"
     },
     {
       "week": 10,
@@ -2139,7 +2145,8 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9065:neurodivergence-round-table-discussion-copy"
+      "canvas_target": "page:9065:neurodivergence-round-table-discussion-copy",
+      "archive_url": "https://drive.google.com/file/d/1Qgdxtl6OIK-cpd7KcW4BUGPa8_RKG7kf/view"
     },
     {
       "week": 11,
@@ -2261,7 +2268,8 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9065:neurodivergence-round-table-discussion"
+      "canvas_target": "page:9065:neurodivergence-round-table-discussion",
+      "archive_url": "https://drive.google.com/file/d/1NHx8Cqp2Af2d88x-0vLcbgm0WFroq5eQ/view"
     },
     {
       "week": 11,
@@ -2278,7 +2286,8 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9065:queering-gestalt"
+      "canvas_target": "page:9065:queering-gestalt",
+      "archive_url": "https://drive.google.com/file/d/14qAZ3LhmWZuNaIm56nbbXLnAAc-5xolM/view"
     },
     {
       "week": 11,
@@ -2471,7 +2480,8 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9065:authentic-relating-games"
+      "canvas_target": "page:9065:authentic-relating-games",
+      "archive_url": "https://drive.google.com/file/d/1X6ECSovasUYLoxIuLCaMt1i569kS0XoV/view"
     },
     {
       "week": 13,
@@ -2488,7 +2498,8 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9065:slides-for-group-practice"
+      "canvas_target": "page:9065:slides-for-group-practice",
+      "archive_url": "https://drive.google.com/file/d/13b6CQOuZ8nq8BrGwj7nSU_wzfRO2wsnq/view"
     },
     {
       "week": 13,
@@ -2644,7 +2655,8 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9065:have-a-great-break-3"
+      "canvas_target": "page:9065:have-a-great-break-3",
+      "archive_url": "https://drive.google.com/file/d/1JCLWj9fqpY_HfztLDY6nDpez2-dqcHSy/view"
     },
     {
       "week": 15,
@@ -2766,7 +2778,8 @@
       "is_overview": false,
       "summary": "",
       "submitted": false,
-      "canvas_target": "page:9065:lecture-with-martha-sweezy-co-author-of-internal-family-systems-with-richard-schwartz"
+      "canvas_target": "page:9065:lecture-with-martha-sweezy-co-author-of-internal-family-systems-with-richard-schwartz",
+      "archive_url": "https://drive.google.com/file/d/14uNht0ogCrPetOoPupNLhbleuRaWIpDH/view"
     },
     {
       "week": 16,
@@ -4918,5 +4931,5 @@
   "access_ends": "2027-05-15",
   "archived": true,
   "retired_at": "2026-12-27T17:15:32.379696+00:00",
-  "content_archive": "pending"
+  "content_archive": "complete"
 }

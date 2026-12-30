@@ -7,19 +7,25 @@
 <title>Semester Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
+  /* Colour and type follow Jennifer's own brand book ("Field", June 2026):
+     Figtree throughout, carbon on bone, forest for structure, sand gold used
+     sparingly. Text shades are chosen to stay at 4.5:1 or better. */
   :root {
+    color-scheme: light;
+    --page: #F9F6F0;
     --bg: #FFFFFF;
-    --panel: #FAFAFA;
-    --line: #E5E7EB;
-    --line-soft: #F1F3F5;
-    --ink: #111827;
-    --ink-soft: #4B5563;
-    --muted: #9CA3AF;
-    --accent: #B85C00;
-    --link: #2563EB;
-    --link-hover: #1D4ED8;
+    --panel: #F5F1E8;
+    --line: #E3DCCF;
+    --line-soft: #F2EDE3;
+    --ink: #181818;
+    --ink-soft: #4C4A45;
+    --muted: #6E695F;
+    --accent: #3A5E48;
+    --gold: #C4A882;
+    --link: #2C5A41;
+    --link-hover: #1E4230;
 
     --type-reading-bg: #C7D2FE;     --type-reading-fg: #3730A3;
     --type-video-bg: #BAE6FD;       --type-video-fg: #0369A1;
@@ -30,18 +36,18 @@
     --type-quiz-bg: #DDD6FE;        --type-quiz-fg: #5B21B6;
     --type-exam-bg: #FBCFE8;        --type-exam-fg: #9D174D;
 
-    --font: "Inter", system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --font: "Figtree", system-ui, -apple-system, sans-serif;
+    --font-mono: var(--font);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  html, body { background: var(--page); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
 
   .wrap { max-width: 1480px; margin: 0 auto; padding: 28px 24px 60px; }
 
   /* ───── Masthead ───── */
   .masthead { display: flex; flex-direction: column; gap: 4px; margin-bottom: 22px; }
-  .masthead h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  .masthead h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
   .masthead h1 .emoji { margin-right: 6px; }
   .masthead .sub { font-size: 13px; color: var(--ink-soft); }
   .masthead .sub strong { color: var(--accent); font-weight: 600; }
@@ -76,15 +82,9 @@
     .upcoming-banner { background: #eef7f1; border: 1px solid #bcd9c7; color: #27483a;
       padding: .7rem .9rem; border-radius: 6px; margin: 0 0 .8rem; font-size: .92rem;
       line-height: 1.45; }
-    @media (prefers-color-scheme: dark) {
-      .upcoming-banner { background: #1b2a22; border-color: #2f5341; color: #c3dcce; }
-    }
     .frozen-banner { background: #eef2f7; border: 1px solid #c3cfdd; color: #2f3e4f;
       padding: .7rem .9rem; border-radius: 6px; margin: 0 0 .8rem; font-size: .92rem;
       line-height: 1.45; }
-    @media (prefers-color-scheme: dark) {
-      .frozen-banner { background: #1e2733; border-color: #33425a; color: #c7d4e2; }
-    }
   .token-warn.expired { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
   .token-warn a { color: inherit; text-decoration: underline; }
 
@@ -107,7 +107,7 @@
   }
   .course-card.unpublished { opacity: .72; border-style: dashed; }
   .course-card.unpublished .name { font-style: italic; }
-  .pending-note { font-size: 10px; color: #6b7280; }
+  .pending-note { font-size: 11px; color: var(--muted); }
   .course-card .code {
     font-weight: 700;
     font-size: 13px;
@@ -250,7 +250,7 @@
   }
   .progress-bar .fill {
     height: 100%;
-    background: linear-gradient(90deg, #6366F1, #8B5CF6);
+    background: var(--accent);
     transition: width 0.4s ease;
   }
   .progress-breakdown {
@@ -352,16 +352,17 @@
   .item.done .item-detail { color: var(--muted); }
 
   .item input[type=checkbox] {
-    margin-top: 3px;
-    width: 14px;
-    height: 14px;
-    accent-color: var(--ink);
+    margin-top: 1px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent);
     cursor: pointer;
     flex-shrink: 0;
   }
   .item-body { flex: 1; min-width: 0; }
   .item-title { font-size: 13.5px; font-weight: 600; line-height: 1.3; word-break: break-word; }
   .item-title-link { color: var(--link); text-decoration: none; }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .item-title-link:hover { text-decoration: underline; }
   .item-detail { font-size: 12px; color: var(--ink-soft); margin-top: 2px; line-height: 1.4; word-break: break-word; }
   .item-summary { font-size: 12.5px; color: var(--ink-soft); font-style: italic; margin-top: 3px; line-height: 1.4; }
@@ -407,7 +408,7 @@
     cursor: pointer;
     gap: 14px;
   }
-  .week-block-head:hover { background: #F3F4F6; }
+  .week-block-head:hover { background: var(--line-soft); }
   .week-block-head .wn { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .week-block-head h3 { font-size: 16px; font-weight: 700; }
   .week-block-head .dates { font-size: 12.5px; color: var(--ink-soft); font-weight: 400; }
@@ -538,38 +539,6 @@
   .item-due.due-soon  { color: #B45309; font-weight: 700; }
   .item-due.overdue   { color: #DC2626; font-weight: 700; }
 
-  /* ───── What's Next strip ───── */
-  .whats-next {
-    margin-bottom: 16px;
-    padding: 11px 14px 12px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-  }
-  .whats-next-header {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 8px;
-  }
-  .next-items { display: flex; flex-direction: column; gap: 5px; }
-  .next-item {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    font-size: 13px;
-    line-height: 1.35;
-  }
-  .next-item .next-ico   { flex-shrink: 0; font-size: 12px; }
-  .next-item .next-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .next-item .next-title a { color: var(--link); text-decoration: none; }
-  .next-item .next-title a:hover { text-decoration: underline; }
-  .next-item .next-meta  { flex-shrink: 0; font-size: 11.5px; font-family: var(--font-mono); color: var(--muted); white-space: nowrap; }
-  .next-item .next-meta.due-soon { color: #B45309; font-weight: 700; }
-  .next-item .next-meta.overdue  { color: #DC2626; font-weight: 700; }
-
   /* ───── Progress pills ───── */
   .prog-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
   .prog-pill {
@@ -633,8 +602,29 @@
 
   @media (max-width: 700px) {
     .wrap { padding: 16px 12px 40px; }
-    .nav-row .week-label { font-size: 14px; }
+    .nav-row { gap: 8px; }
+    .nav-row .week-label { font-size: 15px; order: -1; flex: 1 0 100%; padding: 0; }
+    .nav-row .nav-gap { display: none; }
+    /* Reach this week's work sooner: course cards become one swipeable row and
+       so do the filters. */
+    .course-strip { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin-bottom: 16px; padding-bottom: 4px; }
+    .course-card { flex: 0 0 72%; min-height: 0; scroll-snap-align: start; }
+    .filter-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .filter-row > * { flex-shrink: 0; }
+    .columns, .week-block-body .columns { grid-template-columns: 1fr; }
+    .course-strip, .filter-row { scrollbar-width: none; }
+    .course-strip::-webkit-scrollbar, .filter-row::-webkit-scrollbar { display: none; }
+    .masthead h1 { font-size: 20px; }
+    select { font-size: 16px; min-height: 40px; max-width: 100%; }  /* under 16px, iPhones zoom in on tap */
   }
+  /* Fingers, not pointers: a full-size target around each control. */
+  @media (pointer: coarse) {
+    .item input[type=checkbox] { width: 22px; height: 22px; margin: 0; }
+    .item { gap: 12px; padding: 11px 8px; }
+    .nav-row button, .chip { min-height: 40px; }
+    .note-link, .note-btn, .course-card .links a, .refresh-btn { padding-top: 6px; padding-bottom: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -919,6 +909,7 @@ function persistLocal() {
 // The single mutation point for user toggles.
 function setMark(id, checked) {
   MARKS[id] = { c: !!checked, ts: Date.now() };
+  SYNC.edits++;
   rebuildChecked();
   persistLocal();
   scheduleRemoteWrite();
@@ -952,7 +943,8 @@ function isReadOnlySemester() {
   // board is not a to-do list she is working, and tickable controls on work
   // that has not started would read as "0/53 done" against a term that has
   // not begun.
-  return !!(STATE.data && (STATE.data.archived === true || STATE.data.is_upcoming === true));
+  return !!(STATE.data && (STATE.data.archived === true || STATE.data.is_upcoming === true
+             || STATE.data.frozen === true));
 }
 
 function isItemDone(it) {
@@ -987,7 +979,8 @@ const SYNC = {
   status: SYNC_TOKEN ? 'pending' : 'offline',
   dirty: false,
   writeTimer: null,
-  retryCount: 0,
+  edits: 0,           // bumped on every toggle, so a save knows if it is out of date
+  flushing: null,     // the save in progress, if any
 };
 
 function setSyncStatus(s) {
@@ -998,7 +991,7 @@ function setSyncStatus(s) {
     dot.title = ({
       synced:  'Check-offs synced across devices',
       pending: 'Saving…',
-      failed:  'Sync failed — will retry on next change',
+      failed:  'Not saved to your other devices yet — retrying automatically',
       offline: 'Local only (no sync token in URL)',
     })[s] || s;
   }
@@ -1027,45 +1020,76 @@ function extractSemesterItems(blob) {
   return {};
 }
 
+async function fetchRemote() {
+  const res = await fetch(SYNC_BASE, {
+    cache: 'no-store',
+    headers: { 'Authorization': `Bearer ${SYNC_TOKEN}` },
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  REMOTE_BLOB = await res.json();
+}
+
+// The weekly "Update Hours" item used to be keyed on the course's position in
+// the list ("course2"), which changes when a course is added. Carry any tick
+// made under the old key to the stable one. Live board only.
+function migrateMarks() {
+  if (!STATE.data || isReadOnlySemester()) return false;
+  const target = {};
+  for (const it of STATE.data.items || []) {
+    const m = /^synthetic:supervision_assist:\d+:wk(\d+)$/.exec(it.canvas_id || '');
+    if (m) target[m[1]] = it.canvas_id;
+  }
+  let moved = false;
+  for (const id of Object.keys(MARKS)) {
+    const m = /^synthetic:supervision_assist:course\d+:wk(\d+)$/.exec(id);
+    const to = m && target[m[1]];
+    if (!to) continue;
+    const w = pickMark(MARKS[to] ? normalizeMark(MARKS[to]) : null, normalizeMark(MARKS[id]));
+    if (!MARKS[to] || MARKS[to].ts !== w.ts || MARKS[to].c !== w.c) { MARKS[to] = w; moved = true; }
+  }
+  return moved;
+}
+
+// Per-item merge of the last-fetched remote state into MARKS: latest timestamp
+// wins (see pickMark). This makes UNCHECKS durable — a {c:false, ts} tombstone
+// beats a stale device's {c:true, ts:older}. An empty remote bucket is harmless:
+// local marks win and get pushed up (first pairing, or the store was reset).
+function mergeRemote() {
+  const remoteRaw = extractSemesterItems(REMOTE_BLOB);
+  let localChanged = false;   // remote taught us something → re-render
+  let remoteStale  = false;   // we know something remote doesn't → push
+  for (const id of new Set([...Object.keys(remoteRaw), ...Object.keys(MARKS)])) {
+    const r = (id in remoteRaw) ? normalizeMark(remoteRaw[id]) : null;
+    const l = (id in MARKS)     ? normalizeMark(MARKS[id])     : null;
+    const w = pickMark(l, r);
+    if (!l || w.c !== l.c || w.ts !== l.ts) { MARKS[id] = w; localChanged = true; }
+    if (!r || w.c !== r.c || w.ts !== r.ts) { remoteStale = true; }
+  }
+  if (migrateMarks()) { localChanged = true; remoteStale = true; }
+  if (localChanged) {
+    rebuildChecked();
+    persistLocal();
+    if (typeof render === 'function' && STATE.data) render();
+  }
+  return remoteStale;
+}
+
 async function pullRemote() {
   if (!SYNC_TOKEN) return;
   try {
-    const res = await fetch(SYNC_BASE, {
-      cache: 'no-store',
-      headers: { 'Authorization': `Bearer ${SYNC_TOKEN}` },
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    REMOTE_BLOB = await res.json();
-    const remoteRaw = extractSemesterItems(REMOTE_BLOB);
-    // Per-item merge: latest timestamp wins (see pickMark). This makes
-    // UNCHECKS durable — a {c:false, ts} tombstone beats a stale device's
-    // {c:true, ts:older}, so toggles can never be resurrected. An empty
-    // remote bucket is also harmless: local marks simply win and get
-    // pushed up (first-pairing / KV-reset case).
-    let localChanged = false;   // remote taught us something → re-render
-    let remoteStale  = false;   // we know something remote doesn't → push
-    const allIds = new Set([...Object.keys(remoteRaw), ...Object.keys(MARKS)]);
-    for (const id of allIds) {
-      const r = (id in remoteRaw) ? normalizeMark(remoteRaw[id]) : null;
-      const l = (id in MARKS)     ? normalizeMark(MARKS[id])     : null;
-      const w = pickMark(l, r);
-      if (!l || w.c !== l.c || w.ts !== l.ts) { MARKS[id] = w; localChanged = true; }
-      if (!r || w.c !== r.c || w.ts !== r.ts) { remoteStale = true; }
-    }
-    if (localChanged) {
-      rebuildChecked();
-      persistLocal();
-      if (typeof render === 'function' && STATE.data) render();
-    }
-    setSyncStatus('synced');
+    await fetchRemote();
+    const remoteStale = mergeRemote();
     // Push IMMEDIATELY (no 500ms timer) — Safari can suspend a tab before a
     // debounced write fires; the boot-time pull is the worst case for that.
-    if (remoteStale) {
+    if (remoteStale && !isReadOnlySemester()) {
       SYNC.dirty = true;
       await flushRemote();
+    } else if (!SYNC.dirty) {
+      setSyncStatus('synced');
     }
   } catch (e) {
     console.warn('[sync] pull failed:', e);
+    window.__LAST_SYNC_ERROR__ = (e && e.message) ? e.message : String(e);
     setSyncStatus('failed');
   }
 }
@@ -1078,64 +1102,68 @@ function scheduleRemoteWrite() {
   SYNC.writeTimer = setTimeout(flushRemote, 500);
 }
 
-async function flushRemote(attempt = 0) {
-  if (!SYNC_TOKEN || !SYNC.dirty) return;
-  // Archived semesters are read-only history — never push marks into an old
-  // semester's KV bucket just because the user was browsing it.
-  if (VIEWING_ARCHIVE) { SYNC.dirty = false; return; }
+function buildRemoteBody() {
   // Push the FULL marks map — including {c:false} tombstones, which is what
   // lets unchecks propagate to other devices.
-  const snapshot = {};
-  for (const id of Object.keys(MARKS)) snapshot[id] = MARKS[id];
+  const snapshot = { ...MARKS };
   // Bare-bool mirror of currently-checked ids: the worker sanity-checks
   // body.items, and it keeps the blob readable for manual curl inspection.
   const checkedMirror = {};
   for (const id of CHECKED) checkedMirror[id] = true;
+  // Preserve other semesters' buckets, replace only the current one. (A legacy
+  // v1 blob has flat items; mergeRemote has already folded those into MARKS.)
+  const semesters = (REMOTE_BLOB && REMOTE_BLOB.semesters && typeof REMOTE_BLOB.semesters === 'object')
+    ? { ...REMOTE_BLOB.semesters } : {};
+  semesters[currentSemesterKey()] = snapshot;
+  return { v: 3, items: checkedMirror, semesters };
+}
 
-  // Build v2 blob: preserve other semesters' buckets, replace only the current one.
-  const existingSemesters = (REMOTE_BLOB && REMOTE_BLOB.semesters && typeof REMOTE_BLOB.semesters === 'object')
-    ? { ...REMOTE_BLOB.semesters }
-    : {};
-  // If we previously pulled a legacy v1 blob, migrate its flat items into the current semester
-  // (only when the current semester bucket is otherwise empty, to avoid clobbering).
-  if (
-    REMOTE_BLOB && REMOTE_BLOB.items && typeof REMOTE_BLOB.items === 'object' &&
-    !existingSemesters[currentSemesterKey()]
-  ) {
-    existingSemesters[currentSemesterKey()] = REMOTE_BLOB.items;
-  }
-  existingSemesters[currentSemesterKey()] = snapshot;
-  // Worker still validates body.items as a sanity check — include it (mirror of current semester).
-  const body = {
-    v: 3,
-    items: checkedMirror,
-    semesters: existingSemesters,
-  };
+// One save at a time. A second call while one is running waits for it, then
+// saves again only if something is still unsaved.
+function flushRemote() {
+  if (SYNC.flushing) return SYNC.flushing.then(() => flushRemote());
+  if (!SYNC_TOKEN || !SYNC.dirty) return Promise.resolve();
+  // Read-only boards never write: browsing history must not touch the store.
+  // SYNC.dirty stays set, so a tick made just before switching boards is saved
+  // on the way back.
+  if (VIEWING_ARCHIVE || isReadOnlySemester()) return Promise.resolve();
+  SYNC.flushing = saveOnce().finally(() => { SYNC.flushing = null; });
+  return SYNC.flushing;
+}
 
-  try {
-    const res = await fetch(SYNC_BASE, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${SYNC_TOKEN}`,
-      },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    // Update cached blob so subsequent writes preserve cross-semester data correctly
-    REMOTE_BLOB = body;
-    SYNC.dirty = false;
-    SYNC.retryCount = 0;
-    setSyncStatus('synced');
-  } catch (e) {
-    console.warn('[sync] push failed:', e);
-    window.__LAST_SYNC_ERROR__ = (e && e.message) ? e.message : String(e);
-    if (attempt < 3) {
-      const backoff = 1000 * Math.pow(2, attempt); // 1s, 2s, 4s
-      setTimeout(() => flushRemote(attempt + 1), backoff);
+async function saveOnce() {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      // The store keeps whatever was written last, whole. Saving without reading
+      // first let a device that had been idle overwrite a tick another device
+      // had just made, so read and merge immediately before every write.
+      await fetchRemote();
+      if (VIEWING_ARCHIVE || isReadOnlySemester()) return;
+      mergeRemote();
+      const edits = SYNC.edits;
+      const body = buildRemoteBody();
+      const res = await fetch(SYNC_BASE, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${SYNC_TOKEN}`,
+        },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      REMOTE_BLOB = body;
+      // A tick made while this save was in flight is not in it. Go round again
+      // rather than reporting "synced".
+      if (SYNC.edits !== edits) { attempt = -1; continue; }
+      SYNC.dirty = false;
+      setSyncStatus('synced');
+      return;
+    } catch (e) {
+      console.warn('[sync] push failed:', e);
+      window.__LAST_SYNC_ERROR__ = (e && e.message) ? e.message : String(e);
+      if (attempt >= 3) { setSyncStatus('failed'); return; }
       setSyncStatus('pending');
-    } else {
-      setSyncStatus('failed');
+      await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt))); // 1s, 2s, 4s
     }
   }
 }
@@ -1162,12 +1190,17 @@ function showSyncDiagnostics() {
 window.addEventListener('online', () => { if (SYNC.dirty) flushRemote(); });
 // Pull fresh check-off state when tab refocuses (another device may have updated)
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && SYNC_TOKEN && !SYNC.dirty) pullRemote();
+  if (!SYNC_TOKEN) return;
+  // Leaving: save now, a phone may suspend this tab before the timer fires.
+  if (document.hidden) { if (SYNC.dirty) flushRemote(); return; }
+  // Coming back: an earlier save may have failed, so retry it, else just read.
+  if (SYNC.dirty) flushRemote(); else pullRemote();
 });
 // And poll while the tab is visible — catches cross-device changes within 30s
 // even if the user doesn't switch tabs/apps.
 setInterval(() => {
-  if (!document.hidden && SYNC_TOKEN && !SYNC.dirty) pullRemote();
+  if (document.hidden || !SYNC_TOKEN) return;
+  if (SYNC.dirty) flushRemote(); else pullRemote();
 }, 30000);
 // Re-fetch data.json when tab refocuses — picks up any sync that ran while away
 document.addEventListener('visibilitychange', () => {
@@ -1196,7 +1229,9 @@ function startOfWeek1() {
 function currentWeekNumber() {
   const start = startOfWeek1();
   const today = new Date();
-  const days = Math.floor((today - start) / 86400000);
+  today.setHours(0, 0, 0, 0);
+  // Midnight to midnight, rounded: the clock change makes one day 23 hours long.
+  const days = Math.round((today - start) / 86400000);
   if (days < 0) return 1;
   const wk = Math.floor(days / 7) + 1;
   return Math.min(Math.max(wk, 1), STATE.data.semester.weeks);
@@ -1242,57 +1277,36 @@ function itemsForWeek(weekNum) {
 
 // ───────────────────────────────────────────────────────────── urgency math ──
 
+// due_date is a full timestamp from Canvas, a naive local one for the weekly
+// hours log, or (older boards) a bare date. Appending a time to the first two
+// gave an invalid date, so nothing was ever marked overdue or due soon.
 function dueTimestamp(it) {
   if (!it.due_date) return null;
-  return new Date(it.due_date + 'T23:59:59').getTime();
+  const raw = it.due_date.length === 10 ? it.due_date + 'T23:59:59' : it.due_date;
+  const ts = new Date(raw).getTime();
+  return Number.isNaN(ts) ? null : ts;
+}
+// "Sun, Jan 17", in Naropa's time zone wherever she is reading it. A Canvas
+// deadline of 11:59 PM Sunday is stored as Monday in UTC.
+function dueLabel(it) {
+  const ts = dueTimestamp(it);
+  if (ts === null) return it.due && it.due !== '—' ? it.due : '';
+  const zoned = /(Z|[+-]\d\d:?\d\d)$/.test(it.due_date);
+  return new Date(ts).toLocaleDateString('en-US', {
+    weekday: 'short', month: 'short', day: 'numeric',
+    ...(zoned ? { timeZone: 'America/Denver' } : {}),
+  });
 }
 function isOverdue(it) {
+  if (isReadOnlySemester()) return false;   // a finished term has no deadlines
   const ts = dueTimestamp(it);
   return ts !== null && ts < Date.now() && !isItemDone(it);
 }
 function isDueSoon(it) {
+  if (isReadOnlySemester()) return false;
   const ts = dueTimestamp(it);
   if (ts === null || isItemDone(it) || ts < Date.now()) return false;
   return (ts - Date.now()) / 3_600_000 <= 48;
-}
-
-// ─────────────────────────────────────────────── What's Next data + render ──
-
-function whatsnextItems() {
-  return STATE.data.items
-    .filter(it => !isItemDone(it) && it.due_date)
-    .sort((a, b) => (a.due_date > b.due_date ? 1 : a.due_date < b.due_date ? -1 : 0))
-    .slice(0, 3);
-}
-
-function renderWhatsnext() {
-  const items = whatsnextItems();
-  if (!items.length) return '';
-  const rows = items.map(it => {
-    const course = STATE.data.courses.find(c => c.id === it.courseId);
-    const t = TYPE_META[it.type] || { ico: '•' };
-    const overdue = isOverdue(it);
-    const soon    = !overdue && isDueSoon(it);
-    const urgCls  = overdue ? 'overdue' : soon ? 'due-soon' : '';
-    const dueFmt  = it.due_date
-      ? new Date(it.due_date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
-      : (it.due || '—');
-    const dueLbl  = overdue ? `overdue · ${dueFmt}` : dueFmt;
-    const titleHtml = it.link
-      ? `<a href="${escapeAttr(it.link)}" target="_blank">${escapeHtml(it.title)}</a>`
-      : escapeHtml(it.title);
-    return `
-      <div class="next-item">
-        <span class="next-ico">${t.ico}</span>
-        <span class="next-title">${titleHtml}</span>
-        <span class="next-meta ${urgCls}">${course ? escapeHtml(course.code) : ''} · ${dueLbl}</span>
-      </div>`;
-  }).join('');
-  return `
-    <div class="whats-next" id="whats-next">
-      <div class="whats-next-header">Up next</div>
-      <div class="next-items">${rows}</div>
-    </div>`;
 }
 
 // ──────────────────────────────────────────── Granola-style note clipboard ──
@@ -1305,7 +1319,7 @@ function copyItemNote(canvasId) {
   const lines = [
     `${t.ico} ${it.title}`,
     `Course:  ${course ? course.name + (course.code ? ` (${course.code})` : '') : '—'}`,
-    `Due:     ${it.due || '—'}`,
+    `Due:     ${dueLabel(it) || '—'}`,
     it.link ? `Link:    ${it.link}` : '',
     '',
     '---',
@@ -1625,13 +1639,19 @@ function titleHref(it) {
   return validArchiveUrl(it) || it.link || '';
 }
 
+// Once the current board is frozen, Canvas is gone for every semester, not just
+// the last. From then on no page offers a link that can only fail.
+function canvasEnded() {
+  return !!((CURRENT_DATA && CURRENT_DATA.frozen) || (STATE.data && STATE.data.frozen));
+}
+
 function archiveLink(it) {
   const url = validArchiveUrl(it);
   if (!url) return '';
   // The title is already the Drive copy; offering "Drive copy" again beside it
   // would be a second control to the same place. Show where it CAME from
   // instead, marked as the link that stops working.
-  if (it.link) {
+  if (it.link && !canvasEnded()) {
     return `<a class="note-link note-link-muted" href="${escapeAttr(it.link)}" target="_blank" rel="noopener" title="The original Canvas page. Stops working when Naropa withdraws access after graduation.">↗ Canvas (original)</a>`;
   }
   return '';
@@ -1716,6 +1736,9 @@ async function loadSemester(slug) {
       STATE.data = archived;
     }
     STATE.viewedWeek = currentWeekNumber();
+    // Course filters name courses on the board just left; carrying them over
+    // would show an empty board.
+    STATE.courseFilters.clear();
     // Check-offs are namespaced by semester name — repoint at the right bucket
     rebuildChecked();
     render();
@@ -1785,13 +1808,17 @@ function renderFrozenBanner(d) {
   // token warning says "expired" and the staleness banner says "the sync is
   // failing". Both are false, and both are what a reader would act on.
   if (!d || !d.frozen) return '';
+  const canvasOnly = (d.items || []).filter(it =>
+    /instructure\.com/.test(it.link || '') && !it.archive_url).length;
   const when = d.frozen_at ? new Date(d.frozen_at) : null;
   const nice = when && !isNaN(when)
     ? when.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })
     : null;
   return `<div class="frozen-banner">📘 <strong>Completed archive.</strong> Canvas access
     ended${nice ? ' ' + nice : ''}, so this board no longer updates — that is expected, not a
-    fault. Every link points at Google Drive, which outlives Canvas.</div>`;
+    fault. ${canvasOnly
+      ? `${canvasOnly} item${canvasOnly === 1 ? '' : 's'} had no copy in Google Drive and will not open; everything else opens from there.`
+      : 'Course materials open from Google Drive.'}</div>`;
 }
 
 function renderTokenWarning(expiresStr) {
@@ -1816,6 +1843,15 @@ function render() {
   const stale = staleHrs > 48;        // soft warning after 2 days
   const veryStale = staleHrs > 24 * 5; // the sync is broken, not just late
 
+  // A background refresh rebuilds the page; keep the weeks she has open.
+  const boardKey = d.semester.name;
+  const keep = render.board === boardKey ? {
+    weeks: [...document.querySelectorAll('.week-block')].map(b => [b.dataset.week, b.classList.contains('open')]),
+    undated: !!document.querySelector('.undated-block[open]'),
+    y: window.scrollY,
+  } : null;
+  render.board = boardKey;
+
   root.innerHTML = `
     ${renderFrozenBanner(d)}
     ${renderUpcomingBanner(d)}
@@ -1823,7 +1859,7 @@ function render() {
     ${(isLiveBoard(d) && veryStale) ? `<div class="token-warn expired">⚠ <strong>This board stopped updating ${Math.floor(staleHrs/24)} days ago.</strong> The Monday sync is failing — most often an expired Canvas token. New assignments will NOT appear until it's fixed. <a href="https://github.com/${repoSlug()}/actions/workflows/sync.yml" target="_blank">Check the sync log ↗</a></div>` : ''}
     ${isLiveBoard(d) ? renderCoverageBanner(d.coverage) : ''}
     ${studyNotesLine()}
-    ${renderRosterChange(d.roster_change)}
+    ${isLiveBoard(d) ? renderRosterChange(d.roster_change) : ''}
     <div class="masthead">
       <h1>
         <span class="emoji">🎓</span>${escapeHtml(d.semester.name)} Semester Dashboard
@@ -1832,7 +1868,7 @@ function render() {
       <div class="sub">
         Last refreshed: <strong>${generated}</strong>
         ${(stale && isLiveBoard(d)) ? '&nbsp;<span class="stale-warn">⚠ data is more than 2 days old</span>' : ''}
-        <button id="refresh-btn" class="refresh-btn" onclick="triggerRefresh()">↻ Refresh now</button>
+        ${isLiveBoard(d) ? '<button id="refresh-btn" class="refresh-btn" onclick="triggerRefresh()">↻ Refresh now</button>' : ''}
       </div>
       ${SYNC_TOKEN
         ? `<div class="sync-notice" style="font-size:11px;">Paired for cross-device sync · <a href="#" onclick="event.preventDefault(); exportLocalCheckoffs();">📥 backup</a> · <a href="#" onclick="event.preventDefault(); if(confirm('Unpair this device? You\\'ll need the bookmark URL to re-pair.')) clearSyncToken();">unpair this device</a></div>`
@@ -1853,7 +1889,7 @@ function render() {
     <div id="view-container"></div>
 
     <footer class="foot">
-      <div>Auto-syncs every Monday at 00:00 MDT · Check-offs save in this browser</div>
+      <div>${isLiveBoard(d) ? 'Updates from Canvas every Monday' : 'Reference copy'} · ${SYNC_TOKEN ? 'Check-offs sync to all your devices' : 'Check-offs save in this browser only'}</div>
       <div><a href="https://github.com/${repoSlug()}/actions/workflows/sync.yml" target="_blank">View sync history ↗</a></div>
     </footer>
   `;
@@ -1863,6 +1899,13 @@ function render() {
   renderCourseFilter();
   renderView();
   setSyncStatus(SYNC.status); // refresh tooltip after re-render
+  if (keep) {
+    for (const [wk, open] of keep.weeks) {
+      document.querySelector(`.week-block[data-week="${wk}"]`)?.classList.toggle('open', open);
+    }
+    if (keep.undated) document.querySelector('.undated-block')?.setAttribute('open', '');
+    window.scrollTo(0, keep.y);
+  }
 }
 
 function renderCourseStrip() {
@@ -1880,7 +1923,7 @@ function renderCourseStrip() {
              <div class="links"><span class="pending-note">content appears here once it is published</span></div>`
           : `<div class="instructor">${escapeHtml(c.instructor || '—')}</div>
              <div class="links">
-               <a href="${escapeAttr(c.canvas_url)}" target="_blank">Canvas ↗</a>
+               ${canvasEnded() ? '' : `<a href="${escapeAttr(c.canvas_url)}" target="_blank" rel="noopener">Canvas ↗</a>`}
                ${c.zoom_url ? `<a href="${escapeAttr(c.zoom_url)}" target="_blank">Zoom ↗</a>` : ''}
              </div>`}
       </div>
@@ -1897,7 +1940,7 @@ function renderNavRow() {
       <span class="week-label">Week ${STATE.viewedWeek}<span class="week-dates">${weekDateRange(STATE.viewedWeek)}</span></span>
       <button id="next-week" ${STATE.viewedWeek >= STATE.data.semester.weeks ? 'disabled' : ''}>Next →</button>
       <button id="jump-current" ${STATE.viewedWeek === cur ? 'disabled' : ''}>Jump to current week (${cur})</button>
-      <span style="flex:1"></span>
+      <span class="nav-gap" style="flex:1"></span>
       <button class="toggle-on">Week View</button>
       <button id="goto-all">All Weeks</button>
     `;
@@ -1908,7 +1951,7 @@ function renderNavRow() {
   } else {
     el.innerHTML = `
       <span class="week-label">All Weeks</span>
-      <span style="flex:1"></span>
+      <span class="nav-gap" style="flex:1"></span>
       <button id="goto-week">Week View</button>
       <button class="toggle-on">All Weeks</button>
     `;
@@ -2023,7 +2066,7 @@ function renderUndatedSection() {
     const isCollapsed = COLLAPSED_COURSES.has(course.id);
     return `
       <div class="col ${isCollapsed ? 'collapsed' : ''}">
-        <div class="col-head" style="background:${course.color_bar};" onclick="toggleCourseCollapsed('${escapeAttr(course.id)}')">
+        <div class="col-head" style="background:${course.color_bar};" role="button" tabindex="0" aria-expanded="${!isCollapsed}" onkeydown="if((event.key==='Enter'||event.key===' ')&&event.target===this){event.preventDefault();this.click();}" onclick="toggleCourseCollapsed('${escapeAttr(course.id)}')">
           <div><span class="caret">▼</span><span class="col-title">${escapeHtml(course.name)}</span>
                <span class="col-code-tag">${escapeHtml(course.code)}</span>${syllabusLink(course)}</div>
           <div class="col-progress">${isReadOnlySemester() ? courseItems.length + ' items' : cdone + '/' + courseItems.length}</div>
@@ -2080,7 +2123,7 @@ function renderWeekColumns(weekNum) {
         if (!showEmpty) return '';
         return `
           <div class="col col-muted ${isCollapsed ? 'collapsed' : ''}">
-            <div class="col-head" style="background:${course.color_bar};" onclick="toggleCourseCollapsed('${escapeAttr(course.id)}')">
+            <div class="col-head" style="background:${course.color_bar};" role="button" tabindex="0" aria-expanded="${!isCollapsed}" onkeydown="if((event.key==='Enter'||event.key===' ')&&event.target===this){event.preventDefault();this.click();}" onclick="toggleCourseCollapsed('${escapeAttr(course.id)}')">
               <div><span class="caret">▼</span><span class="col-title">${escapeHtml(course.name)}</span>
                    <span class="col-code-tag">${escapeHtml(course.code)}</span>${syllabusLink(course)}</div>
             </div>
@@ -2097,7 +2140,7 @@ function renderWeekColumns(weekNum) {
       const done = courseItems.filter(it => isItemDone(it)).length;
       return `
         <div class="col ${isCollapsed ? 'collapsed' : ''}">
-          <div class="col-head" style="background:${course.color_bar};" onclick="toggleCourseCollapsed('${escapeAttr(course.id)}')">
+          <div class="col-head" style="background:${course.color_bar};" role="button" tabindex="0" aria-expanded="${!isCollapsed}" onkeydown="if((event.key==='Enter'||event.key===' ')&&event.target===this){event.preventDefault();this.click();}" onclick="toggleCourseCollapsed('${escapeAttr(course.id)}')">
             <div><span class="caret">▼</span><span class="col-title">${escapeHtml(course.name)}</span>
                  <span class="col-code-tag">${escapeHtml(course.code)}</span>${syllabusLink(course)}</div>
             <div class="col-progress">${isReadOnlySemester() ? courseItems.length + ' items' : done + '/' + courseItems.length}</div>
@@ -2165,7 +2208,7 @@ function renderItem(it) {
     <div class="item ${isDone ? 'done' : ''} ${it.is_overview ? 'is-overview' : ''} ${urgClass}" data-id="${escapeAttr(it.canvas_id)}">
       ${isReadOnlySemester()
           ? `<span class="ro-dot ${isDone ? 'ro-done' : ''}" title="${isDone ? 'You marked this done' : 'Completed semester — reference only'}">${isDone ? '✓' : ''}</span>`
-          : `<input type="checkbox" ${isDone ? 'checked' : ''} />`}
+          : `<input type="checkbox" aria-label="Done: ${escapeAttr(it.title)}" ${isDone ? 'checked' : ''} />`}
       <div class="item-body">
         <div class="item-title">
           ${titleHref(it)
@@ -2179,7 +2222,7 @@ function renderItem(it) {
           <span class="item-type" style="background:var(--type-${it.type}-bg);color:var(--type-${it.type}-fg);">
             ${t.ico} ${t.label}
           </span>
-          <span class="item-due ${dueClass}">${duePfx}due ${escapeHtml(it.due)}</span>
+          ${dueLabel(it) ? `<span class="item-due ${dueClass}">${duePfx}due ${escapeHtml(dueLabel(it))}</span>` : ''}
           ${summaryLink}
           ${noteBtn}
         </div>
@@ -2243,13 +2286,14 @@ function repoSlug() {
 async function boot() {
   try {
     // Cache-bust so we always see the latest committed data.json
-    const res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+    // All five at once. The last four are optional and never reject; the board
+    // renders unchanged without them.
+    const [res, idx] = await Promise.all([
+      fetch('data.json?t=' + Date.now(), { cache: 'no-store' }),
+      loadArchiveIndex(), loadVideoNotes(), loadReadingNotes(), loadSyllabi(),
+    ]);
     if (!res.ok) throw new Error(`Couldn't load data.json (HTTP ${res.status})`);
     STATE.data = await res.json();
-    await loadVideoNotes();   // optional; board renders unchanged if absent
-    await loadReadingNotes(); // ditto — absent until the archive emits it
-    await loadSyllabi();      // ditto — absent until syllabi escape Simple Syllabus
-    const idx = await loadArchiveIndex();
     if (idx) STATE.data.archives = idx;   // on-disk index beats data.json's snapshot
     CURRENT_DATA = STATE.data;   // keep the live board for the semester picker
     STATE.viewedWeek = currentWeekNumber();

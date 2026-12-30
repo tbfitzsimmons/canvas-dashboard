@@ -299,7 +299,7 @@ custom domain, preserving the `#t=` hash. Code at top of `<script>` in index.htm
    content-based filter is authoritative.
 
 13. **Publishing lecture-note links: `./publish-video-notes.sh`.** The archive
-   project (`~/Documents/Naropa Archive`, separate repo, hard rule: it must
+   project (`~/Naropa Archive`, separate repo, hard rule: it must
    never write here) emits `dashboard-video-notes.json`. That script is the ONE
    sanctioned bridge: it validates (object of canvas_id → https url), copies to
    `dashboard/video-notes.json`, commits and pushes. Safe to re-run; exits
@@ -638,7 +638,7 @@ custom domain, preserving the `#t=` hash. Code at top of `<script>` in index.htm
    still live. **The archive must complete a final Fall 2026 sweep before access
    ends**, or those 15 become permanent holes. 70 `media_embed` misses exist only
    on PAST boards and are blocked on the archive adopting the 58 recovered media
-   files (see `~/Documents/Naropa Archive Media/HANDOFF-TO-ARCHIVE.md`).
+   files (see `~/Naropa Archive Media/HANDOFF-TO-ARCHIVE.md`).
 
 28. **FREEZE: the platform has an end, and ending is not failing (2026-11-19).**
    Canvas access ends ~May 2027. With no handling, that day turns a working
@@ -693,7 +693,49 @@ custom domain, preserving the `#t=` hash. Code at top of `<script>` in index.htm
    warnings, not-frozen shows both warnings and no banner — so the suppression
    is conditional, not removal.
 
-## CURRENT STATE (2026-08-26) — read this before assuming
+## CURRENT STATE (2026-12-30) — read this before assuming
+
+Supersedes the dated sections below where they disagree.
+
+**Everything is in Drive.** Google Drive is the only store for course content.
+There is no permanent local copy: `~/Naropa Archive` holds scripts and indexes,
+and `hydrate.py` there rebuilds a temporary working tree on demand
+(`hydrate.py --clean` removes it). Never treat an empty local tree as data loss.
+
+**Final semester, Spring-only or Spring + Summer. Same steps either way.**
+1. Midterm, finals week, and after grades post:
+   `cd ~/"Naropa Archive" && python3 capture_term.py "Spring 2027 Semester" --dashboard <this checkout>`
+   then commit and push the changed `dashboard/` files here.
+2. If she takes Summer 2027, nothing needs switching. The board rolls over once
+   Spring has ended and Summer has started, even for a one-course internship,
+   and the end-of-access date moves to the end of that term by itself.
+   Repeat step 1 with `"Summer 2027 Semester"`.
+3. When Canvas access ends the board freezes on its own and every title opens
+   from Drive. Nothing can be captured after that day, so step 1 must be done
+   first. `access_ends` in config.json (2027-05-15) is still a guess until the
+   registrar confirms it.
+
+**The current board carries `archive_url` too.** build_archive_urls.py writes
+it, sync.py carries it forward, and the page ignores it until the board freezes.
+
+**Course ids are `c<canvas id>`**, not `course1..n`. Positions moved whenever a
+course was added, taking check-offs, colours and collapsed columns with them.
+index.html moves old "Update Hours" ticks to the new key (`migrateMarks`).
+
+**Check-offs read, merge, then write** on every save (`saveOnce`). Do not go back
+to writing a blob built from the last page load: that is how one device's tick
+could erase another's.
+
+**Previews are committed by sync.py itself** (`stage_previews_for_commit`),
+because sync.yml only adds data.json and archive/.
+
+**Look and feel** follows Jennifer's own "Field" brand book: Figtree, carbon on
+bone, forest accents, sand gold rarely.
+
+**Zoom recordings** (checked 2026-12-30): 42 of 61 links no longer exist on Zoom;
+the other 19 ask for a passcode and must be downloaded by a person.
+
+## Earlier state (2026-08-26)
 
 - Semester: **Fall 2026**, 5 courses, ~211 items. Summer 2026 archived and
   browsable via the dashboard's semester dropdown.

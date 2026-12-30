@@ -17,10 +17,13 @@ WHY THIS EXISTS
 
 WHAT IT TOUCHES
     WRITES  dashboard/archive/*.json   (adds/updates/removes `archive_url` only)
-    READS   ~/Documents/Naropa Archive/{manifest,assignment_pages,discussions,
+    READS   ~/Naropa Archive/{manifest,assignment_pages,discussions,
                                         drive_index}.json
-    NEVER   dashboard/data.json (the CURRENT semester) — not read, not written.
-    NEVER   anything under ~/Documents/Naropa Archive — opened read-only, and
+    WRITES  dashboard/data.json (the CURRENT semester), `archive_url` only.
+            The page ignores the field while the board is live, and sync.py
+            carries it forward. It is what keeps the last semester usable when
+            Canvas access ends: nothing can be mapped after that day.
+    NEVER   anything under ~/Naropa Archive — opened read-only, and
             the archive belongs to a different project's sessions.
 
 THE JOIN
@@ -479,7 +482,7 @@ def run_synthetic_control() -> bool:
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--archive-root", default=os.path.expanduser("~/Documents/Naropa Archive"),
+    ap.add_argument("--archive-root", default=os.path.expanduser("~/Naropa Archive"),
                     help="read-only source of manifest.json / drive_index.json / etc.")
     ap.add_argument("--board-dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                                         "dashboard", "archive"),
@@ -504,8 +507,12 @@ def main():
     rules = collections.Counter()
     per_sem = []
 
-    for slug in discover_boards(args.board_dir):
-        path = os.path.join(args.board_dir, f"{slug}.json")
+    current = os.path.join(os.path.dirname(os.path.abspath(args.board_dir)), "data.json")
+    boards = [(sl, os.path.join(args.board_dir, f"{sl}.json"))
+              for sl in discover_boards(args.board_dir)]
+    if os.path.exists(current):
+        boards.append(("(current)", current))
+    for slug, path in boards:
         if not os.path.exists(path):
             print(f"  (skip {slug}: no board file)")
             continue
@@ -598,7 +605,7 @@ def main():
     if args.dry_run:
         print("DRY RUN — no board file was written.")
     else:
-        print("archived board files rewritten. dashboard/data.json untouched.")
+        print("board files rewritten (archive_url only).")
 
     if args.misses:
         with open(args.misses, "w", encoding="utf-8") as fh:
